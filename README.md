@@ -138,6 +138,10 @@ The default reference, [`ref_A_Missouri_11_2025.faa`](data/ref/ref_A_Missouri_11
 
 The same record annotates HA1 at nucleotides 72–1052 and HA2 at 1053–1718. The project's signal-peptide-adjusted numbering remains continuous across HA1 and HA2; it does not restart at the HA0 cleavage site. This is a GenBank annotation for the Missouri sequence, not a cleavage experiment performed by this workflow. The structure-mapping validation checks sequence alignment and coordinates; it does not independently validate GenBank feature annotations, assign antigenic sites, or prove an antigenic effect.
 
+### Known engineered difference in 7KNA
+
+The [7KNA study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8269962/) reports a Y98F substitution in its influenza A HA constructs to facilitate production, with minimal impact on antigenicity. Prior work found that Y98F reduces HA's receptor-mediated binding to cells and hemagglutination while preserving binding by tested HA-specific antibodies ([Whittle et al., 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3993745/)). In this project's [numbering map](results/numbering_map.csv), the site is Missouri reference 108 (Y), project mature 91, and 7KNA author residue 101 (F). This is an engineered structure-construct difference, not a seasonal mutation; the paper's Y98F label uses a different numbering scheme.
+
 ### Next structural step: consider another PDB candidate
 
 The current `7KNA` scaffold should be replaced or supplemented if a more appropriate H1 structure is available. [PDB 9GSP](https://www.rcsb.org/structure/9GSP) is a stronger current candidate than 7KNA: it is a full-length H1 hemagglutinin with 96.6% identity to the Missouri reference and 488 modeled CA-bearing residues in chain A.
