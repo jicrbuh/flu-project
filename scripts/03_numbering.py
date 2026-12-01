@@ -213,7 +213,9 @@ def main() -> int:
         f"Reference coverage: {stats['reference_coverage']:.4f}\n"
         f"Mature positions mapped to modeled residues: {modeled}\n"
         f"Signal-peptide offset used for mature numbering: {args.signal_peptide_length}\n"
-        "This validates chain sequence mapping, not the biological signal-peptide cleavage site.\n",
+        "Default Missouri reference annotation: GenBank PV502848.1 sig_peptide nt 21..71 inclusive "
+        "(51 nt = 17 aa; CDS starts at nt 21).\n"
+        "This validates chain sequence mapping, not the GenBank annotation or experimental cleavage.\n",
         encoding="utf-8",
     )
 

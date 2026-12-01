@@ -130,7 +130,13 @@ quarto render
 
 This project is meant for reproducible analysis and exploratory structural interpretation. The drift outputs are generated from sequence data, but structural interpretation should be treated with caution and validated against the actual model and residue mapping before drawing strong biological conclusions.
 
-The structure mapping aligns the reference sequence to modeled residues (residues with CA atoms) in the configured PDB chain. It reports actual PDB residue IDs rather than assuming a constant numbering offset. Drift positions absent from the model remain in `structural_drift.csv` and are excluded from the PyMOL selections. The configured 17-residue signal-peptide offset is still a numbering convention; this structural check does not independently establish its biological cleavage site, assign antigenic sites, or prove an antigenic effect.
+The structure mapping aligns the reference sequence to modeled residues (residues with CA atoms) in the configured PDB chain. It reports actual PDB residue IDs rather than assuming a constant numbering offset. Drift positions absent from the model remain in `structural_drift.csv` and are excluded from the PyMOL selections.
+
+### Missouri reference signal-peptide annotation
+
+The default reference, [`ref_A_Missouri_11_2025.faa`](data/ref/ref_A_Missouri_11_2025.faa), is GenBank accession [PV502848.1](https://www.ncbi.nlm.nih.gov/nuccore/PV502848.1?report=genbank). Its GenBank feature table annotates the HA coding sequence at nucleotides 21–1721 and the signal peptide at nucleotides 21–71. GenBank coordinates are 1-based and inclusive, so this is 71 - 21 + 1 = 51 nucleotides, or 17 amino acids. The coding sequence starts at nucleotide 21; nucleotides 1–20 are upstream noncoding sequence, not part of the protein. The annotation therefore supports starting signal-peptide-adjusted numbering at reference amino acid 18.
+
+The same record annotates HA1 at nucleotides 72–1052 and HA2 at 1053–1718. The project's signal-peptide-adjusted numbering remains continuous across HA1 and HA2; it does not restart at the HA0 cleavage site. This is a GenBank annotation for the Missouri sequence, not a cleavage experiment performed by this workflow. The structure-mapping validation checks sequence alignment and coordinates; it does not independently validate GenBank feature annotations, assign antigenic sites, or prove an antigenic effect.
 
 ### Next structural step: consider another PDB candidate
 

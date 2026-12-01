@@ -7,4 +7,5 @@ Aligned sequence identity: 0.9420
 Reference coverage: 0.8534
 Mature positions mapped to modeled residues: 483
 Signal-peptide offset used for mature numbering: 17
-This validates chain sequence mapping, not the biological signal-peptide cleavage site.
+Default Missouri reference annotation: GenBank PV502848.1 sig_peptide nt 21..71 inclusive (51 nt = 17 aa; CDS starts at nt 21).
+This validates chain sequence mapping, not the GenBank annotation or experimental cleavage.
