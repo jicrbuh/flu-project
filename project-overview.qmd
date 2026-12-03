@@ -34,7 +34,7 @@ the mapping coverage and unmodeled drift positions.
 
 The pipeline is configured in [main.nf](main.nf) with:
 
-- five seasonal windows: `2021_22`, `2022_23`, `2023_24`, `2024_25`, and `2025_26`
+- ten seasonal windows: `2016_17` through `2025_26`
 - a strict HA length threshold of `566` aa
 - a configured signal-peptide offset of `17` residues for mature indexing (a convention, not a cleavage-site validation)
 - a `7KNA` PDB target for the reference-to-structure numbering step

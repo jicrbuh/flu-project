@@ -1,4 +1,42 @@
 id,strain,season,passage,country
+CY218238.1,A/Washington/08/2017,2016_17,passage details: Original,USA: Washington
+CY218230.1,A/Washington/06/2017,2016_17,passage details: Original,USA: Washington
+CY218078.1,A/Washington/01/2017,2016_17,passage details: Original,USA: Washington
+CY218070.1,A/Washington/109/2016,2016_17,passage details: Original,USA: Washington
+KY289788.1,A/Wyoming/31/2016,2016_17,passage details: OR,USA
+KY289778.1,A/Montana/47/2016,2016_17,passage details: C1 (11/03/2016),USA
+MH637784.1,A/Baltimore/R0278/2018,2017_18,unknown,USA
+MH637776.1,A/Baltimore/R0264/2018,2017_18,unknown,USA
+MH637753.1,A/Baltimore/R0322/2018,2017_18,unknown,USA
+MH637702.1,A/Baltimore/R0252/2018,2017_18,unknown,USA
+MH637665.1,A/Baltimore/R0269/2018,2017_18,unknown,USA
+MH894698.1,A/New Jersey/39/2018,2017_18,passage details:Original,USA: New Jersey
+MH894690.1,A/Indiana/29/2018,2017_18,passage details:Original,USA: Indiana
+MH845716.1,A/Pennsylvania/124/2018,2017_18,passage details:Original,USA: Pennsylvania
+MH845708.1,A/Florida/74/2018,2017_18,passage details:Original,USA: Florida
+MH791477.1,A/West Virginia/25/2018,2017_18,passage details:E3 (2018-07-12),USA: West Virginia
+MN507284.1,A/West Virginia/38/2019,2018_19,passage details:Original,USA: West Virginia
+MN507276.1,A/North Dakota/26/2019,2018_19,passage details:Original,USA: North Dakota
+MN507260.1,A/Delaware/43/2019,2018_19,passage details:Original,USA: Delaware
+MN507252.1,A/California/160/2019,2018_19,passage details:Original,USA: California
+MN507135.1,A/Iowa/33/2019,2018_19,passage details:C1 (2019-08-22),USA: Iowa
+MN507127.1,A/Arizona/25/2019,2018_19,passage details:C2 (2019-08-21),USA: Arizona
+MN427388.1,A/Iowa/12/2019,2018_19,passage details:E4 (2019-08-06),USA: Iowa
+MN423110.1,A/Ohio/25/2019,2018_19,passage details:Original,USA: Ohio
+MN423030.1,A/Massachusetts/32/2019,2018_19,passage details:Original,USA: Massachusetts
+MN422987.1,A/Florida/82/2019,2018_19,passage details:Original,USA: Florida
+MW018143.1,A/Yaroslavl/135-L/2020,2019_20,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_135-L_2020, deposition date: Apr-2020.",Russia: Yaroslavl
+MW018142.1,A/Penza/250/2019,2019_20,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_250_2019, deposition date: Jan-2020.",Russia: Penza
+MW018141.1,A/Penza/249/2019,2019_20,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_249_2019, deposition date: Jan-2020.",Russia: Penza
+MW018139.1,A/Moscow/66/2020,2019_20,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_66_2020, deposition date: Feb-2020.",Russia: Moscow
+MW023824.1,A/Texas/137/2020,2019_20,unknown,USA: Texas
+MT874748.1,A/New Mexico/08/2020,2019_20,unknown,USA: New Mexico
+MT874717.1,A/Georgia/01/2020,2019_20,unknown,USA: Georgia
+MT874703.1,A/Ohio/10/2020,2019_20,unknown,USA: Ohio
+MT874696.1,A/Nevada/15/2020,2019_20,unknown,USA: Nevada
+MT738445.1,A/Mississippi/10/2020,2019_20,unknown,USA: Mississippi
+MZ556101.1,A/North Carolina/01/2021,2020_21,passage details:S1 (2021-04-28),USA: North Carolina
+MZ556082.1,A/Iowa/01/2021,2020_21,passage details:Original,USA: Iowa
 OP499844.1,A/Ohio/26/2022,2021_22,passage details:Original,USA: Ohio
 OP210783.1,A/Utah/27/2022,2021_22,passage details:Original,USA: Utah
 OP210775.1,A/Pennsylvania/37/2022,2021_22,passage details:S1 (2022-06-15),USA: Pennsylvania
