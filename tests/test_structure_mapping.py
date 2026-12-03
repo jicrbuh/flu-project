@@ -13,6 +13,7 @@ build_pml = import_module("05_pymol").build_pml
 build_structure_report = import_module("06_structure_report").build_structure_report
 build_figure_pml = import_module("07_make_pymol_figures").build_pml
 selected_figure_positions = import_module("07_make_pymol_figures").selected_positions
+build_protomer_figure_pml = import_module("07_make_pymol_figures").build_pml
 
 
 THREE_LETTER = {
@@ -181,7 +182,74 @@ class StructureMappingTests(unittest.TestCase):
         self.assertIn("color yellow, drift_sites", script)
         self.assertIn('resi 45), "35"', script)
         self.assertEqual(script.count("png "), 4)
+        self.assertEqual(
+            [line for line in script.splitlines() if line.startswith("turn y,")],
+            ["turn y, 90"] * 3,
+        )
         self.assertNotIn("resi 55", script)
+
+    def test_protomer_figure_shows_only_selected_chain_and_keeps_highlights(self):
+        script = build_protomer_figure_pml(
+            [(35, "45")],
+            structure=Path("/project/data/structure.cif"),
+            output_dir=Path("/project/figures"),
+            chain="A",
+            view="protomer",
+        )
+
+        self.assertIn("show cartoon, ha and chain A\n", script)
+        self.assertNotIn("show cartoon, ha and chain A+B+C", script)
+        self.assertIn("color gray70, ha and chain A", script)
+        self.assertIn("color yellow, drift_sites", script)
+        self.assertIn("orient ha and chain A", script)
+        self.assertIn("protomer_A_selected_residues_angle1.png", script)
+        self.assertEqual(
+            [line for line in script.splitlines() if line.startswith("turn ")],
+            [
+                "turn x, 30",
+                "turn x, -30",
+                "turn y, -180",
+                "turn y, 180",
+                "turn x, -75",
+            ],
+        )
+        self.assertIn("protomer_A_selected_residues_angle2.png", script)
+        self.assertIn("protomer_A_selected_residues_angle4.png", script)
+
+    def test_custom_protomer_angles_create_distinct_candidate_images(self):
+        angles = [60, 75, 105, 120, 240, 255, 285, 300]
+        script = build_protomer_figure_pml(
+            [(35, "45")],
+            structure=Path("/project/data/structure.cif"),
+            output_dir=Path("/project/figures"),
+            chain="A",
+            view="protomer",
+            angles=angles,
+        )
+
+        self.assertEqual(script.count("png "), 8)
+        self.assertIn("turn y, 60", script)
+        self.assertIn("turn y, 120", script)
+        self.assertIn("protomer_A_candidate_60deg.png", script)
+        self.assertIn("protomer_A_candidate_300deg.png", script)
+
+    def test_custom_protomer_angles_can_rotate_around_x_axis(self):
+        script = build_protomer_figure_pml(
+            [(35, "45")],
+            structure=Path("/project/data/structure.cif"),
+            output_dir=Path("/project/figures"),
+            chain="A",
+            view="protomer",
+            angles=[30, 60],
+            axis="x",
+        )
+
+        self.assertEqual(
+            [line for line in script.splitlines() if line.startswith("turn x,")],
+            ["turn x, 30", "turn x, 30"],
+        )
+        self.assertIn("protomer_A_candidate_x_30deg.png", script)
+        self.assertIn("protomer_A_candidate_x_60deg.png", script)
 
 
 if __name__ == "__main__":
