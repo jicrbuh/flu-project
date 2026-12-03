@@ -25,6 +25,38 @@ from the views. 7KNA is a related H1 structural scaffold, not the Missouri
 reference structure, so these images show mapped sequence positions in a
 related structure and do not establish antigenic effects or epitope locations.
 
+## Are the alpha-helical regions more conserved?
+
+Yes, that is a common pattern reported for influenza HA, especially for the
+stalk compared with the globular head. The HA head is relatively variable and
+accounts for much antigenic drift, while the stalk contains the fusion
+machinery and is comparatively conserved. Sequence analysis of H3 HA by
+[Mallajosyula et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4481277/)
+found greater conservation in the stem than the head. The review by
+[Nachbagauer and Krammer (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5389886/)
+discusses head variability, stalk conservation, and the stalk's role in fusion.
+Functional constraints on fusion provide a plausible reason, although this is
+not absolute: some head sites are constrained, and the stalk can also vary.
+
+A check of the selected sequences shows fewer modeled alpha-helical positions
+with non-reference amino acids than other modeled positions in four of the five
+seasons. Each percentage is the share of positions with a non-reference
+residue in at least one of the ten selected sequences for that season:
+
+| Season | PDB-annotated alpha helices | Other modeled positions |
+| --- | ---: | ---: |
+| 2021–22 | 6/129 (4.7%) | 23/354 (6.5%) |
+| 2022–23 | 5/129 (3.9%) | 21/354 (5.9%) |
+| 2023–24 | 6/129 (4.7%) | 16/354 (4.5%) |
+| 2024–25 | 4/129 (3.1%) | 19/354 (5.4%) |
+| 2025–26 | 1/129 (0.8%) | 16/354 (4.5%) |
+
+This is descriptive evidence from a small selected sample, not a statistical
+test or proof that helices are intrinsically more conserved. The protomer
+figure's colors identify the first season a site differs from the Missouri
+reference in these samples; they do not represent mutation timing, conservation
+scores, or fitness effects.
+
 Regenerate the images locally from the current workflow outputs with:
 
 ```bash

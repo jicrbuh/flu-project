@@ -169,6 +169,22 @@ The same record annotates HA1 at nucleotides 72–1052 and HA2 at 1053–1718. T
 
 The [7KNA study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8269962/) reports a Y98F substitution in its influenza A HA constructs to facilitate production, with minimal impact on antigenicity. Prior work found that Y98F reduces HA's receptor-mediated binding to cells and hemagglutination while preserving binding by tested HA-specific antibodies ([Whittle et al., 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3993745/)). In this project's [numbering map](results/numbering_map.csv), the site is Missouri reference 108 (Y), project mature 91, and 7KNA author residue 101 (F). This is an engineered structure-construct difference, not a seasonal mutation; the paper's Y98F label uses a different numbering scheme.
 
+### HA head, stalk, and conservation
+
+Published sequence analyses and reviews describe the HA globular head as relatively variable and responsible for much antigenic drift, while the stalk is comparatively conserved and contains the fusion machinery. For example, [Mallajosyula et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4481277/) analyzed H3 HA sequences and reported greater conservation in the stem than the head; [Nachbagauer and Krammer (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5389886/) review the head's antigenic variability and the stalk's role in fusion. A plausible explanation is that antibody pressure favors changes in the exposed head, while changes to fusion-related stalk structure can impair function. This is a general tendency, not a rule: the head also contains constrained functional sites, and the stalk can vary.
+
+A descriptive check of this project's data is consistent with that tendency. Across the 483 7KNA chain-A positions modeled in the structure, 129 are in PDB-annotated alpha helices and 354 are elsewhere. The table shows the share of positions with a non-reference amino acid in at least one of the ten selected sequences for that season:
+
+| Season | Alpha-helical positions | Other modeled positions |
+| --- | ---: | ---: |
+| 2021_22 | 6/129 (4.7%) | 23/354 (6.5%) |
+| 2022_23 | 5/129 (3.9%) | 21/354 (5.9%) |
+| 2023_24 | 6/129 (4.7%) | 16/354 (4.5%) |
+| 2024_25 | 4/129 (3.1%) | 19/354 (5.4%) |
+| 2025_26 | 1/129 (0.8%) | 16/354 (4.5%) |
+
+This is a small, selected sample and a descriptive comparison, not a statistical test or evidence that a particular helix is functionally constrained. The site colors in the all-season protomer figure mark the first season a site differs from the Missouri reference in the selected data; they do not measure conservation, mutation timing, or fitness effect. The underlying values are in [`variability.csv`](results/variability.csv), and the structure coordinates and helix annotations are in [`structure.cif`](data/structure/structure.cif).
+
 ### Next structural step: consider another PDB candidate
 
 The current `7KNA` scaffold should be replaced or supplemented if a more appropriate H1 structure is available. [PDB 9GSP](https://www.rcsb.org/structure/9GSP) is a stronger current candidate than 7KNA: it is a full-length H1 hemagglutinin with 96.6% identity to the Missouri reference and 488 modeled CA-bearing residues in chain A.
