@@ -19,9 +19,19 @@ REQUIRED_COLUMNS = {
     "pdb_resi",
     "structure_status",
 }
+FIRST_SEASON_COLORS = {
+    "2021_22": ("year_2021_22", (0.0, 0.45, 0.70)),
+    "2022_23": ("year_2022_23", (0.84, 0.37, 0.0)),
+    "2023_24": ("year_2023_24", (0.0, 0.62, 0.45)),
+    "2024_25": ("year_2024_25", (0.80, 0.47, 0.65)),
+    "2025_26": ("year_2025_26", (0.90, 0.62, 0.0)),
+}
 
 
-def parse_args(default_view: str = "trimer") -> argparse.Namespace:
+def parse_args(
+    default_view: str = "trimer",
+    default_color_by_first_season: bool = False,
+) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Generate four PyMOL views of mapped seasonal HA drift positions."
     )
@@ -37,6 +47,12 @@ def parse_args(default_view: str = "trimer") -> argparse.Namespace:
     )
     parser.add_argument("--season", default="2024_25")
     parser.add_argument("--chain", default="A")
+    parser.add_argument(
+        "--color-by-first-season",
+        action="store_true",
+        default=default_color_by_first_season,
+        help="For protomer views, color each site by its earliest season with drift",
+    )
     parser.add_argument(
         "--angles",
         nargs="+",
@@ -105,6 +121,50 @@ def selected_positions(
     return sorted(positions.items(), key=lambda item: item[0])
 
 
+def season_sort_key(season: str) -> tuple[int, int]:
+    match = re.fullmatch(r"(\d{4})_(\d{2})", season)
+    if match is None:
+        raise ValueError(f"Invalid season value: {season!r}")
+    return int(match.group(1)), int(match.group(2))
+
+
+def first_season_positions(
+    rows: Iterable[dict[str, str]], chain: str
+) -> dict[str, list[tuple[int, str]]]:
+    first_by_position: dict[int, tuple[tuple[int, int], str, str]] = {}
+    for row in rows:
+        if row["structure_status"] != "modeled":
+            continue
+        if row["pdb_chain"].upper() != chain.upper():
+            continue
+        try:
+            fraction = float(row["fraction_different"])
+            mature = int(row["mature"])
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"Invalid drift row: {row}") from error
+        if fraction <= 0:
+            continue
+
+        season = row["season"]
+        season_key = season_sort_key(season)
+        pdb_resi = row["pdb_resi"].strip()
+        if not re.fullmatch(r"-?\d+[A-Za-z]?", pdb_resi):
+            raise ValueError(f"Invalid PDB residue identifier: {pdb_resi!r}")
+        existing = first_by_position.get(mature)
+        if existing is not None and existing[2] != pdb_resi:
+            raise ValueError(
+                f"Mature position {mature} maps to multiple PDB residues "
+                f"for chain {chain}: {existing[2]}, {pdb_resi}"
+            )
+        if existing is None or season_key < existing[0]:
+            first_by_position[mature] = (season_key, season, pdb_resi)
+
+    positions_by_season: dict[str, list[tuple[int, str]]] = {}
+    for mature, (_, season, pdb_resi) in sorted(first_by_position.items()):
+        positions_by_season.setdefault(season, []).append((mature, pdb_resi))
+    return dict(sorted(positions_by_season.items(), key=lambda item: season_sort_key(item[0])))
+
+
 def quote_pml_path(path: Path) -> str:
     return '"' + path.as_posix().replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -121,6 +181,7 @@ def build_pml(
     view: str = "trimer",
     angles: Optional[list[int]] = None,
     axis: str = "y",
+    color_groups: Optional[dict[str, list[tuple[int, str]]]] = None,
 ) -> str:
     if not positions:
         raise ValueError(f"No mapped, non-zero drift positions for {season} chain {chain}")
@@ -130,6 +191,14 @@ def build_pml(
         raise ValueError(f"Unknown PyMOL view: {view}")
     if axis not in {"x", "y", "z"}:
         raise ValueError(f"Unknown PyMOL rotation axis: {axis}")
+    if color_groups is not None:
+        if view != "protomer":
+            raise ValueError("Season-based coloring is only supported for protomer views")
+        if not color_groups:
+            raise ValueError("Season-based coloring requires mapped positions")
+        unknown_seasons = set(color_groups) - FIRST_SEASON_COLORS.keys()
+        if unknown_seasons:
+            raise ValueError(f"No colors configured for seasons: {sorted(unknown_seasons)}")
     if angles is not None and (
         not angles
         or any(angle < 0 or angle >= 360 for angle in angles)
@@ -163,11 +232,32 @@ def build_pml(
         )
     else:
         lines.append(f"color gray70, {display_selection}")
+    if color_groups is None:
+        lines.extend(
+            [
+                f"select drift_sites, ha and chain {chain.upper()} and name CA and resi {residue_list}",
+                "show spheres, drift_sites",
+                "color yellow, drift_sites",
+            ]
+        )
+    else:
+        for season, season_positions in sorted(
+            color_groups.items(), key=lambda item: season_sort_key(item[0])
+        ):
+            color_name, rgb = FIRST_SEASON_COLORS[season]
+            season_residues = "+".join(
+                sorted({resi for _, resi in season_positions}, key=pdb_residue_sort_key)
+            )
+            lines.extend(
+                [
+                    f"set_color {color_name}, [{rgb[0]}, {rgb[1]}, {rgb[2]}]",
+                    f"select drift_sites_{season}, ha and chain {chain.upper()} and name CA and resi {season_residues}",
+                    f"show spheres, drift_sites_{season}",
+                    f"color {color_name}, drift_sites_{season}",
+                ]
+            )
     lines.extend(
         [
-            f"select drift_sites, ha and chain {chain.upper()} and name CA and resi {residue_list}",
-            "show spheres, drift_sites",
-            "color yellow, drift_sites",
             "set sphere_scale, 0.65",
             "set label_color, black",
             "set label_outline_color, white",
@@ -236,9 +326,17 @@ def build_pml(
         image_path = output_dir.resolve() / image_name
         lines.append(f"png {image_path.as_posix()}, {width}, {height}, ray=1")
 
-    lines.append(
-        f"print('Rendered {len(positions)} mapped {season} drift positions on chain {chain.upper()}')"
-    )
+    if color_groups is None:
+        message = (
+            f"Rendered {len(positions)} mapped {season} drift positions "
+            f"on chain {chain.upper()}"
+        )
+    else:
+        message = (
+            f"Rendered {len(positions)} mapped first-season drift positions "
+            f"across {len(color_groups)} seasons on chain {chain.upper()}"
+        )
+    lines.append(f"print('{message}')")
     return "\n".join(lines) + "\n"
 
 
@@ -249,20 +347,39 @@ def pdb_residue_sort_key(value: str) -> tuple[int, str]:
     return int(match.group(1)), match.group(2)
 
 
-def main(default_view: str = "trimer") -> int:
-    args = parse_args(default_view=default_view)
+def main(
+    default_view: str = "trimer",
+    default_color_by_first_season: bool = False,
+) -> int:
+    args = parse_args(
+        default_view=default_view,
+        default_color_by_first_season=default_color_by_first_season,
+    )
     if not args.drift_csv.is_file():
         raise FileNotFoundError(f"Structure-aware drift report not found: {args.drift_csv}")
     if not args.structure.is_file():
         raise FileNotFoundError(f"Structure file not found: {args.structure}")
 
-    positions = selected_positions(
-        read_drift_rows(args.drift_csv),
-        season=args.season,
-        chain=args.chain,
-    )
+    rows = read_drift_rows(args.drift_csv)
+    color_groups = None
+    if args.color_by_first_season:
+        if args.view != "protomer":
+            raise ValueError("--color-by-first-season requires --view protomer")
+        color_groups = first_season_positions(rows, chain=args.chain)
+        positions = sorted(
+            (position for group in color_groups.values() for position in group),
+            key=lambda item: item[0],
+        )
+        output_season = "all_seasons_first_appearance"
+    else:
+        positions = selected_positions(
+            rows,
+            season=args.season,
+            chain=args.chain,
+        )
+        output_season = args.season
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    safe_season = re.sub(r"[^A-Za-z0-9_-]", "", args.season)
+    safe_season = re.sub(r"[^A-Za-z0-9_-]", "", output_season)
     view_name = "structure" if args.view == "trimer" else f"protomer_{args.chain.upper()}"
     pml_suffix = (
         f"angle_options_{args.axis}"
@@ -277,7 +394,7 @@ def main(default_view: str = "trimer") -> int:
             positions,
             structure=args.structure,
             output_dir=args.output_dir,
-            season=args.season,
+            season=output_season,
             chain=args.chain,
             width=args.width,
             height=args.height,
@@ -285,6 +402,7 @@ def main(default_view: str = "trimer") -> int:
             view=args.view,
             angles=args.angles,
             axis=args.axis,
+            color_groups=color_groups,
         ),
         encoding="utf-8",
     )

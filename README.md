@@ -104,33 +104,31 @@ pymol figures/2024_25_structure_views.pml
 
 The script writes four PNG views under `figures/`. They show chains A/B/C in red/green/blue, mapped non-zero drift positions for the requested season as yellow spheres on the selected chain, and mature HA residue numbers as labels. These figures are rendered from the current `results/structural_drift.csv`, so they may differ from the older images on the published site.
 
-To make a second set of views showing only chain A (one HA protomer) with the same mapped drift highlights, use the separate protomer generator:
+To generate views showing only chain A (one HA protomer), use the protomer generator:
 
 ```bash
-python3 scripts/08_make_pymol_protomer_figures.py --season 2024_25
-pymol figures/2024_25_protomer_A_views.pml
+python3 scripts/08_make_pymol_protomer_figures.py
+pymol figures/all_seasons_first_appearance_protomer_A_views.pml
 ```
 
-It writes four angles with filenames like `2024_25_protomer_A_selected_residues_angle1.png`, leaving the trimer images unchanged. The protomer is gray and the highlighted drift positions remain yellow. The default views are the initial orientation, an X-axis rotation of 30°, a Y-axis rotation of 180°, and an X-axis rotation of 285°.
+By default, the four protomer views color mapped drift sites by the first season they were observed as variable, leaving the trimer images unchanged. Each site is shown once; if it is variable in multiple seasons, its color indicates its earliest such season in the dataset. The color key is 2021_22 blue, 2022_23 vermilion, 2023_24 green, 2024_25 purple, and 2025_26 orange. These are seasonal sequence differences mapped to the structure, not necessarily newly arisen mutations in that season. The default angles are the initial orientation, an X-axis rotation of 30°, a Y-axis rotation of 180°, and an X-axis rotation of 285°.
 
 To preview alternative orientations without overwriting those four views, pass absolute rotation angles. For example, this produces eight candidate images:
 
 ```bash
 python3 scripts/08_make_pymol_protomer_figures.py \
-  --season 2024_25 \
   --angles 60 75 105 120 240 255 285 300
-pymol figures/2024_25_protomer_A_angle_options.pml
+pymol figures/all_seasons_first_appearance_protomer_A_angle_options.pml
 ```
 
-Candidate filenames include their rotation, such as `2024_25_protomer_A_candidate_60deg.png`.
+Candidate filenames include their rotation, such as `all_seasons_first_appearance_protomer_A_candidate_60deg.png`.
 The default rotation axis is `y`; use `--axis x` to tilt the protomer or `--axis z` to roll it. For example, these X-axis previews were rendered without changing the existing Y-axis candidates:
 
 ```bash
 python3 scripts/08_make_pymol_protomer_figures.py \
-  --season 2024_25 \
   --axis x \
   --angles 30 45 60 75 285 300 315 330
-pymol figures/2024_25_protomer_A_angle_options_x.pml
+pymol figures/all_seasons_first_appearance_protomer_A_angle_options_x.pml
 ```
 
 To inspect or adjust the generated PyMOL commands before rendering, open `figures/2024_25_structure_views.pml` in a text editor. If labels still overlap, generate smaller labels:

@@ -14,6 +14,7 @@ build_structure_report = import_module("06_structure_report").build_structure_re
 build_figure_pml = import_module("07_make_pymol_figures").build_pml
 selected_figure_positions = import_module("07_make_pymol_figures").selected_positions
 build_protomer_figure_pml = import_module("07_make_pymol_figures").build_pml
+first_season_positions = import_module("07_make_pymol_figures").first_season_positions
 
 
 THREE_LETTER = {
@@ -250,6 +251,60 @@ class StructureMappingTests(unittest.TestCase):
         )
         self.assertIn("protomer_A_candidate_x_30deg.png", script)
         self.assertIn("protomer_A_candidate_x_60deg.png", script)
+
+    def test_first_season_coloring_assigns_repeated_sites_to_earliest_season(self):
+        rows = [
+            {
+                "mature": "35",
+                "season": "2023_24",
+                "fraction_different": "0.1",
+                "pdb_chain": "A",
+                "pdb_resi": "45",
+                "structure_status": "modeled",
+            },
+            {
+                "mature": "35",
+                "season": "2024_25",
+                "fraction_different": "0.2",
+                "pdb_chain": "A",
+                "pdb_resi": "45",
+                "structure_status": "modeled",
+            },
+            {
+                "mature": "45",
+                "season": "2021_22",
+                "fraction_different": "0.1",
+                "pdb_chain": "A",
+                "pdb_resi": "55",
+                "structure_status": "modeled",
+            },
+            {
+                "mature": "54",
+                "season": "2021_22",
+                "fraction_different": "0.0",
+                "pdb_chain": "A",
+                "pdb_resi": "64",
+                "structure_status": "modeled",
+            },
+        ]
+
+        groups = first_season_positions(rows, chain="A")
+        self.assertEqual(
+            groups,
+            {"2021_22": [(45, "55")], "2023_24": [(35, "45")]},
+        )
+        script = build_protomer_figure_pml(
+            [(35, "45"), (45, "55")],
+            structure=Path("/project/data/structure.cif"),
+            output_dir=Path("/project/figures"),
+            chain="A",
+            view="protomer",
+            color_groups=groups,
+        )
+
+        self.assertIn("color year_2021_22, drift_sites_2021_22", script)
+        self.assertIn("color year_2023_24, drift_sites_2023_24", script)
+        self.assertNotIn("color yellow, drift_sites", script)
 
 
 if __name__ == "__main__":
