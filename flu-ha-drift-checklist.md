@@ -22,6 +22,15 @@ Related: [Compugen role](https://cgen.com/careers/career-detail/default.aspx?uid
 - [ ] Check GenBank/BV-BRC coverage of the 2026-27 strains and subclade K (recent strains may be missing)
 - [ ] Choose one subtype to start (H1N1pdm09 or H3N2)
 
+## Vaccine-strain comparison (next analysis)
+- [x] Confirm WHO's Northern Hemisphere vaccine-composition archive covers the project seasons and links candidate vaccine virus records: [recommendations](https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations) and [candidate vaccine viruses](https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations/seasonal-influenza-candidate-vaccine-viruses)
+- [ ] Start with H1N1pdm09 and Northern Hemisphere seasons to match the current project
+- [ ] Build a season-indexed table of WHO recommended strain names, egg- and cell-derived candidate viruses where listed, sequence accessions, and source links; distinguish WHO recommendations from final country-specific vaccine composition
+- [ ] Retrieve each candidate virus HA amino-acid sequence from an open source and record its accession and provenance; the 2026-27 A/Missouri/11/2025 sequence is already available as GenBank PV502848.1
+- [ ] Align each season's vaccine-candidate HA sequence with that season's sampled HA sequences; report sequence differences and their prevalence using the project's mature numbering
+- [ ] Search the PDB for an exact strain/construct when useful; record sequence coverage, construct truncations or stabilizing mutations, and whether it is an experimental structure. If none is suitable, map onto a related H1 scaffold and label it as such
+- [ ] Treat sequence similarity as a sequence-based comparison, not proof of antigenic match; add HI/neutralization or other antigenic assay evidence separately if available
+
 ## Sequence analysis
 - [ ] Install MAFFT and Biopython
 - [ ] Align HA sequences across seasons
