@@ -21,6 +21,91 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def build_variation_summary(df: pd.DataFrame) -> pd.DataFrame:
+    counts = (
+        df.groupby(["subtype", "lineage", "season", "mature", "ref_aa", "aa"])["id"]
+        .nunique()
+        .rename("sequence_count")
+        .reset_index()
+    )
+    totals = (
+        df.groupby(["subtype", "lineage", "season", "mature"])["id"]
+        .nunique()
+        .rename("sequences_compared")
+        .reset_index()
+    )
+    summary = counts.merge(
+        totals,
+        on=["subtype", "lineage", "season", "mature"],
+        validate="many_to_one",
+    )
+    summary["fraction"] = summary["sequence_count"] / summary["sequences_compared"]
+    return summary
+
+
+def build_passage_associations(df: pd.DataFrame) -> pd.DataFrame:
+    output_columns = [
+        "subtype",
+        "lineage",
+        "season",
+        "mature",
+        "ref_aa",
+        "alt_aa",
+        "comparison_group",
+        "egg_sequences",
+        "egg_alt_count",
+        "egg_alt_fraction",
+        "comparison_sequences",
+        "comparison_alt_count",
+        "comparison_alt_fraction",
+        "fraction_difference",
+    ]
+    known_passages = df[
+        df["passage_type"].isin(["egg_passaged", "original", "clinical", "cell_passaged"])
+    ]
+    rows = []
+    group_columns = ["subtype", "lineage", "season", "mature", "ref_aa"]
+    for group_key, site in known_passages.groupby(group_columns, sort=True):
+        egg = site[site["passage_type"] == "egg_passaged"]
+        if egg.empty:
+            continue
+        for comparison_group in ("original", "clinical", "cell_passaged"):
+            comparison = site[site["passage_type"] == comparison_group]
+            if comparison.empty:
+                continue
+            alternate_amino_acids = sorted(
+                (set(egg["aa"]) | set(comparison["aa"])) - {group_key[-1]}
+            )
+            for alternate in alternate_amino_acids:
+                egg_count = int(egg["id"].nunique())
+                comparison_count = int(comparison["id"].nunique())
+                egg_alt_count = int(egg.loc[egg["aa"] == alternate, "id"].nunique())
+                comparison_alt_count = int(
+                    comparison.loc[comparison["aa"] == alternate, "id"].nunique()
+                )
+                egg_fraction = egg_alt_count / egg_count
+                comparison_fraction = comparison_alt_count / comparison_count
+                rows.append(
+                    {
+                        "subtype": group_key[0],
+                        "lineage": group_key[1],
+                        "season": group_key[2],
+                        "mature": int(group_key[3]),
+                        "ref_aa": group_key[4],
+                        "alt_aa": alternate,
+                        "comparison_group": comparison_group,
+                        "egg_sequences": egg_count,
+                        "egg_alt_count": egg_alt_count,
+                        "egg_alt_fraction": egg_fraction,
+                        "comparison_sequences": comparison_count,
+                        "comparison_alt_count": comparison_alt_count,
+                        "comparison_alt_fraction": comparison_fraction,
+                        "fraction_difference": egg_fraction - comparison_fraction,
+                    }
+                )
+    return pd.DataFrame(rows, columns=output_columns)
+
+
 def main() -> int:
     args = parse_args()
     align_path = args.alignment
@@ -72,6 +157,11 @@ def main() -> int:
         raise ValueError("No non-gap reference-anchored variants were found.")
 
     df = df.join(meta, on="id")
+    for column in ("subtype", "lineage", "season", "passage_type"):
+        if column not in df:
+            df[column] = "unknown"
+        else:
+            df[column] = df[column].fillna("unknown").astype(str)
     df["differs"] = df["aa"] != df["ref_aa"]
     df = df[(df["aa"] != "-") & (df["mature"] >= 1)]
 
@@ -84,6 +174,14 @@ def main() -> int:
 
     variability_path = out_dir / "variability.csv"
     summary.to_csv(variability_path)
+
+    variation_summary = build_variation_summary(df)
+    variation_summary_path = out_dir / "variation_by_subtype_season.csv"
+    variation_summary.to_csv(variation_summary_path, index=False)
+
+    passage_associations = build_passage_associations(df)
+    passage_association_path = out_dir / "passage_association.csv"
+    passage_associations.to_csv(passage_association_path, index=False)
 
     drift = summary[(summary > 0.05).any(axis=1)]
     drift_path = out_dir / "drift.csv"
@@ -132,6 +230,8 @@ def main() -> int:
     ).to_csv(detail_path, index=False)
 
     print(f"Wrote variability summary to {variability_path}")
+    print(f"Wrote subtype/season amino-acid variation to {variation_summary_path}")
+    print(f"Wrote descriptive passage comparisons to {passage_association_path}")
     print(f"Wrote drift subset to {drift_path}")
     print(f"Wrote detailed drift table to {detail_path}")
     return 0

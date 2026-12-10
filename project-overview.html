@@ -177,8 +177,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="what-the-project-does">What the project does</h2>
 <p>The workflow starts from a validated reference HA sequence and then:</p>
 <ol type="1">
-<li>fetches seasonal human H1N1 HA records from GenBank,</li>
-<li>filters and subsamples the records by season and sequence quality,</li>
+<li>fetches seasonal human HA records from GenBank for one requested subtype,</li>
+<li>filters by sequence quality and writes the complete eligible set separately from a reproducible subtype/season/passage-stratified sample,</li>
 <li>aligns the selected sequences to the reference,</li>
 <li>computes reference-anchored variability and season-specific drift,</li>
 <li>aligns the reference against modeled CA-bearing residues in the selected PDB chain and records actual PDB residue IDs,</li>
@@ -188,19 +188,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The analysis is organized around a few key outputs:</p>
 <ul>
 <li><code>data/ref/</code> for the reference HA sequence</li>
-<li><code>data/raw/</code> for per-season fetched FASTA and metadata outputs</li>
-<li><code>data/selected/</code> for filtered, deduplicated, and subsampled sequence sets</li>
+<li><code>data/raw/</code> for per-season fetched FASTA and metadata outputs, retained as inputs to later stages</li>
+<li><code>data/selected/</code> for complete eligible FASTA/metadata and stratified sample FASTA/metadata</li>
 <li><code>results/</code> for alignment, variability tables, numbering maps, and PyMOL output</li>
 <li><code>scripts/</code> for each analysis stage</li>
 </ul>
-<p>The main interpretation tables are <code>results/drift_detail.csv</code> and <code>results/structural_drift.csv</code>. They include per-season substitution counts, fractions, and denominators; the latter also reports PDB residue IDs and marks positions absent from the structure. <code>results/structure_validation.txt</code> lists the mapping coverage and unmodeled drift positions.</p>
+<p>The main interpretation tables are <code>results/drift_detail.csv</code> and <code>results/structural_drift.csv</code>. They include per-season substitution counts, fractions, and denominators; the latter also reports PDB residue IDs and marks positions absent from the structure. <code>results/structure_validation.txt</code> lists the mapping coverage and unmodeled drift positions. <code>results/variation_by_subtype_season.csv</code> summarizes amino-acid frequencies, and <code>results/passage_association.csv</code> compares observed egg-passaged variants with original, clinical, and cell-passaged records by site. Explicit <code>Original</code> and <code>OR</code> passage values are categorized as original; <code>E1</code>-<code>E4</code>, <code>Ex</code>, <code>AM</code>, and <code>AL</code> as egg-passaged; and <code>C1</code>, <code>C2</code>, <code>MDCK*</code>, and <code>SIAT*</code> as cell-passaged. <code>S1</code>, <code>S2</code>, and other single-digit <code>S#</code> codes are also cell-passaged in MDCK-SIAT cells, following DuPai et al.&nbsp;(2019, <a href="https://doi.org/10.1093/ve/vez016">Table 2</a>); <code>C#</code> indicates cell passage without a specified cell line. <code>RX</code>, <code>QMC1C1</code>, conflicting evidence, and unrecognized values remain unknown. Unknown passage histories are excluded from these comparisons. The comparisons are descriptive and do not adjust for shared ancestry or the deliberately stratified sampling design. <code>results/phylogeny.nwk</code> is a neighbor-joining tree computed from pairwise unambiguous amino-acid p-distances; it provides exploratory phylogenetic context, not a model-selected, supported evolutionary inference.</p>
 </section>
 <section id="current-workflow-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="current-workflow-parameters">Current workflow parameters</h2>
 <p>The pipeline is configured in <a href="main.nf">main.nf</a> with:</p>
 <ul>
-<li>five seasonal windows: <code>2021_22</code>, <code>2022_23</code>, <code>2023_24</code>, <code>2024_25</code>, and <code>2025_26</code></li>
+<li>ten seasonal windows: <code>2016_17</code> through <code>2025_26</code></li>
+<li>a single subtype per run (<code>H1N1</code> by default; <code>H3N2</code> and <code>B/Victoria</code> are accepted by the fetch step)</li>
 <li>a strict HA length threshold of <code>566</code> aa</li>
+<li>a maximum of ten sequences per subtype/season/passage-type stratum</li>
 <li>a configured signal-peptide offset of <code>17</code> residues for mature indexing (a convention, not a cleavage-site validation)</li>
 <li>a <code>7KNA</code> PDB target for the reference-to-structure numbering step</li>
 <li>a reference sequence stored at <code>data/ref/ref_A_Missouri_11_2025.faa</code></li>
@@ -215,6 +217,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">ENTREZ_EMAIL</span><span class="op">=</span>your-email@example.com</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run the pipeline:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run main.nf <span class="at">-resume</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A different subtype can be fetched with <code>--subtype H3N2</code> or <code>--subtype B/Victoria</code>. Provide a subtype-matched <code>--reference</code> for any non-default subtype; the workflow stops rather than aligning it to the H1N1 reference. Each subtype should be run separately so sequence comparisons do not mix subtypes. NCBI retrieval is uncapped by default; use <code>--retmax</code> only for an explicitly limited test run. Structural mapping remains enabled for the default H1N1 workflow. It can be skipped for sequence-only analyses with <code>--run_structure false</code>; other subtypes also require a matching reference, and require a matching <code>--pdb_id</code> if structural mapping is enabled.</p>
+<p>A passage category is assigned from explicit passage codes or source qualifiers. Clear clinical specimen descriptions without a passage code are classified as clinical; descriptions such as <code>patient isolate</code> alone remain unknown. Explicit original-sample text is kept separate from clinical specimen type. Conflicting passage evidence and unrecognized codes remain <code>unknown</code>; the unmodified qualifier text is kept as <code>passage_history</code>. Lineage is populated only from an explicit <code>lineage</code> qualifier or a labeled <code>lineage:</code> value in source annotations; strain names and geographic locations are not used to infer it. Unreported lineage remains <code>unknown</code>.</p>
 <p>A clean rerun, which is the safest option after changing fetch logic, filters, or the reference sequence, is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> .nextflow work data/raw data/selected results</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run main.nf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -224,7 +228,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="important-notes">Important notes</h2>
 <ul>
 <li>Generated data such as <code>data/raw/</code>, <code>data/selected/</code>, <code>.quarto/</code>, <code>_site/</code>, and <code>.nextflow/</code> are ignored in Git.</li>
-<li>The project uses per-season fetch outputs rather than a single global metadata file, which avoids stale record accumulation and makes each season traceable.</li>
+<li>The project uses per-season, per-subtype fetch outputs rather than a single global metadata file, which avoids stale record accumulation and makes each dataset traceable.</li>
+<li><code>data/selected/eligible_sequences.faa</code> and <code>eligible_meta.csv</code> preserve every sequence passing the length/ambiguity filter; the smaller <code>selected_*.faa</code> files are independently sampled within subtype, season, and passage-type strata.</li>
 <li>The reference-to-PDB mapping is checked against the selected chain’s modeled sequence and actual residue IDs. Positions not present in the model remain marked as unmodeled rather than being assigned a guessed PDB number.</li>
 <li>The reference sequence is intentionally full-length HA and is validated before alignment.</li>
 <li>The configured 17-residue signal-peptide offset is a numbering convention and is not independently validated by the structural mapping. The pipeline does not assign antigenic sites or establish antigenic effect.</li>

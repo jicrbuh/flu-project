@@ -150,14 +150,34 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 <li><label><input type="checkbox">Pull HA sequences from past seasons from open sources first: NCBI Virus / Influenza Virus Resource (GenBank), BV-BRC. NOTE: Nextstrain seasonal flu builds use GISAID data and are restricted in re-sharing, so they are NOT a fully open source (earlier note here was wrong). Check what the tree page’s ‘Download Data’ offers</label></li>
 <li><label><input type="checkbox">Check GenBank/BV-BRC coverage of the 2026-27 strains and subclade K (recent strains may be missing)</label></li>
-<li><label><input type="checkbox">Choose one subtype to start (H1N1pdm09 or H3N2)</label></li>
+<li><label><input type="checkbox" checked="">Start with H1N1pdm09; use 2022-23 as the one-season pilot</label></li>
+</ul>
+</section>
+<section id="vaccine-strain-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="vaccine-strain-comparison">Vaccine-strain comparison</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">Confirm WHO’s Northern Hemisphere vaccine-composition archive covers the project seasons and links candidate vaccine virus records: <a href="https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations">recommendations</a> and <a href="https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations/seasonal-influenza-candidate-vaccine-viruses">candidate vaccine viruses</a></label></li>
+<li><label><input type="checkbox" checked="">Record the 2022-23 Northern Hemisphere WHO recommendations, including the egg- and cell/recombinant-based H1N1-like strains and source links; distinguish WHO recommendations from country-specific vaccine composition</label></li>
+<li><label><input type="checkbox" checked="">Retrieve public GenBank HA translations for the named reference isolates A/Victoria/2570/2019 (OQ719015.1) and A/Wisconsin/588/2019 (OR533781.1); the 2026-27 A/Missouri/11/2025 sequence is also available as PV502848.1</label></li>
+<li><label><input type="checkbox" checked="">Implement an optional all-vs-all workflow for comparing wild-type HA sequences with vaccine-product sequences within manifest-defined groups, without requiring parent links</label></li>
+<li><label><input type="checkbox" checked="">Retrieve the WHO-listed 2022-23 cell-derived CVV HA: A/Wisconsin/588/2019 (MDCK-derived), EPI_ISL_404460, is publicly cross-referenced by GenBank MT058831.1 (protein QIA58836.1; passage C1); its HA translation matches the reference protein WMW30925.1 exactly</label></li>
+<li><label><input type="checkbox">Retrieve the exact 2022-23 egg-derived seed HA for the A/Victoria/2570/2019-like recommendation; no IVR-215 GenBank record was found, and the WHO egg page does not expose a sequence</label></li>
+<li><label><input type="checkbox">Obtain the actual 2022-23 recombinant HA construct sequence; WHO recommends that it closely match A/Wisconsin/588/2019 (MDCK-derived), but the report does not provide the manufactured antigen sequence, so OR533781.1 remains a reference proxy</label></li>
+<li><label><input type="checkbox">Compare each egg seed HA or recombinant antigen sequence with its matched non-egg parental strain; do not treat the distinct A/Victoria and A/Wisconsin references as a controlled platform comparison</label></li>
+<li><label><input type="checkbox" checked="">Align both 2022-23 reference sequences with the ten selected seasonal HA sequences; save per-sample and per-site sequence comparisons in <code>results/vaccine_comparison/2022_23/</code></label></li>
+<li><label><input type="checkbox">Expand the comparison to additional seasons after validating this pilot</label></li>
+<li><label><input type="checkbox">Search the PDB for an exact strain/construct when useful; record sequence coverage, construct truncations or stabilizing mutations, and whether it is an experimental structure. If none is suitable, map onto a related H1 scaffold and label it as such</label></li>
+<li><label><input type="checkbox">Retrieve an HA-specific monoclonal antibody example, starting with CR6261 (PDB 3GBN) or FI6v3 (PDB 3ZTN); save antibody chain sequences as FASTA and the antibody–HA complex as mmCIF, with source and chain metadata</label></li>
+<li><label><input type="checkbox" checked="">Document that sequence similarity is not proof of antigenic match</label></li>
+<li><label><input type="checkbox">Add HI/neutralization or other antigenic assay evidence separately if available</label></li>
 </ul>
 </section>
 <section id="sequence-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="sequence-analysis">Sequence analysis</h2>
 <ul class="task-list">
 <li><label><input type="checkbox">Install MAFFT and Biopython</label></li>
-<li><label><input type="checkbox">Align HA sequences across seasons</label></li>
+<li><label><input type="checkbox" checked="">Align HA sequences across seasons</label></li>
+<li><label><input type="checkbox" checked="">Compare selected HA sequences within and between seasons; save pairwise distances and season-pair summaries under <code>results/year_comparison/</code></label></li>
 <li><label><input type="checkbox">Identify variable positions; note which changed in which season</label></li>
 <li><label><input type="checkbox">Separate egg-adaptation changes from genuine antigenic drift where possible</label></li>
 </ul>
@@ -171,6 +191,7 @@ ul.task-list li input[type="checkbox"] {
 <li><label><input type="checkbox">Mark known antigenic sites / receptor-binding site (look up published epitope maps)</label></li>
 <li><label><input type="checkbox">Check: do drifting positions cluster on the head near epitopes? Is the stem conserved?</label></li>
 <li><label><input type="checkbox">Overlay an antibody-bound HA structure (head-binding vs stem-binding) and see which variable positions fall in the footprint</label></li>
+<li><label><input type="checkbox">Map the experimentally observed antibody-contact footprint onto the current H1 reference; account for HA subtype, sequence differences, and any truncated HA construct (3GBN is an older H1 stem fragment)</label></li>
 </ul>
 </section>
 <section id="writeup" class="level2">

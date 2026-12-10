@@ -1,0 +1,10 @@
+STRUCTURAL DRIFT REPORT GENERATED
+PDB: 7KNA
+Chain: A
+Distinct drift positions: 153
+Positions with modeled residues: 141
+Positions absent from the model: 324,499,501,506,508,509,510,520,526,527,546,549
+Season-position rows mapped to modeled residues: 1410/1530
+Modeled reference/PDB amino-acid mismatches: 27
+Unmodeled positions are retained in structural_drift.csv and must not be interpreted from the structure.
+This report does not assign antigenic sites or establish antigenic effect.

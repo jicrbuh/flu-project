@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -172,51 +137,81 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>These views map the current 2024–25 sequence-drift results onto the 7KNA HA structure. Yellow spheres mark the 23 non-zero drift positions with modeled coordinates in chain A. Labels show mature HA positions; the structure mapping translates them to PDB residue numbers. Chains A, B, and C are colored red, green, and blue.</p>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/2024_25_selected_residues_angle1.png" class="img-fluid figure-img" alt="HA trimer with chains A, B, and C colored red, green, and blue; mapped 2024–25 drift positions on chain A are yellow and labeled by mature position."></p>
-<figcaption>First view of the 2024–25 drift positions on 7KNA.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/2024_25_selected_residues_angle2.png" class="img-fluid figure-img" alt="Rotated view of the HA trimer with mapped 2024–25 drift positions highlighted in yellow."></p>
-<figcaption>Second view of the 2024–25 drift positions on 7KNA.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/2024_25_selected_residues_angle3.png" class="img-fluid figure-img" alt="Rotated view of the HA trimer with mapped 2024–25 drift positions highlighted in yellow."></p>
-<figcaption>Third view of the 2024–25 drift positions on 7KNA.</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/2024_25_selected_residues_angle4.png" class="img-fluid figure-img" alt="Rotated view of the HA trimer with mapped 2024–25 drift positions highlighted in yellow."></p>
-<figcaption>Fourth view of the 2024–25 drift positions on 7KNA.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<p>The three above-threshold positions that are not modeled in chain A are omitted from the views. 7KNA is a related H1 structural scaffold, not the Missouri reference structure, so these images show mapped sequence positions in a related structure and do not establish antigenic effects or epitope locations.</p>
-<p>Regenerate the images locally from the current workflow outputs with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/07_make_pymol_figures.py <span class="at">--season</span> 2024_25</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pymol</span> figures/2024_25_structure_views.pml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="current-analysis-h1n1-ha-sequence-variation" class="level2">
+<h2 class="anchored" data-anchor-id="current-analysis-h1n1-ha-sequence-variation">Current analysis: H1N1 HA sequence variation</h2>
+<p>This snapshot summarizes the NCBI GenBank analysis completed on 9 December 2026. It covers human H1N1 HA sequences from seasons 2016–17 through 2025–26. H3N2 and influenza B/Victoria are not included in this run.</p>
+<p>The fetch and eligibility stages retained 19,808 sequences meeting the workflow’s sequence filters. The analysis uses a reproducible sample of 323 sequences, stratified by season and passage category, with up to 10 sequences per stratum. All 15 eligible egg-passaged sequences are included.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Passage category</th>
+<th style="text-align: right;">Eligible sequences</th>
+<th style="text-align: right;">Analyzed sequences</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original</td>
+<td style="text-align: right;">10,488</td>
+<td style="text-align: right;">89</td>
+</tr>
+<tr class="even">
+<td>Clinical</td>
+<td style="text-align: right;">748</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="odd">
+<td>Egg-passaged</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td>Cell-passaged</td>
+<td style="text-align: right;">1,557</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="odd">
+<td>Unknown</td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>19,808</strong></td>
+<td style="text-align: right;"><strong>323</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>Unknown</code> is a conservative annotation, not a claim that the virus was unpassaged. Of the 7,000 records in that category, 4,576 say only <code>patient isolate</code>, 1,280 literally have <code>unknown</code> passage history, 793 say only <code>clinical</code>, and 156 say only <code>swab</code>. Those descriptions do not establish whether the virus was cultured before sequencing.</p>
+</section>
+<section id="preliminary-passage-associated-differences" class="level2">
+<h2 class="anchored" data-anchor-id="preliminary-passage-associated-differences">Preliminary passage-associated differences</h2>
+<p>The egg-passaged sequences occur in only three seasons: six in 2017–18, eight in 2018–19, and one in 2021–22. The current descriptive comparison reports two candidate differences:</p>
+<ul>
+<li>In 2018–19, mature HA <strong>E235D</strong> occurs in 5/8 egg-passaged sequences, versus 1/10 original, 0/10 clinical, and 0/10 cell-passaged sequences.</li>
+<li>In 2017–18, mature HA <strong>Q223R</strong> occurs in 3/6 egg-passaged sequences, versus 0/10 in each comparison group.</li>
+</ul>
+<p>These are frequency differences in a small, stratified sample—not evidence that egg passage caused the substitutions. The 2021–22 comparison has only one egg-passaged sequence. Shared ancestry has not been accounted for, and no antigenic or vaccine-response measurements are analyzed here.</p>
+</section>
+<section id="phylogenetic-and-structural-context" class="level2">
+<h2 class="anchored" data-anchor-id="phylogenetic-and-structural-context">Phylogenetic and structural context</h2>
+<p>The neighbor-joining tree uses pairwise amino-acid p-distances from the 323 selected sequences. It is exploratory and has no bootstrap support or ancestral-state analysis. Lineage is unknown for 322 of the 323 selected sequences; one explicit source label, <code>swl</code>, is retained as recorded. This dataset therefore does not yet support clade-stratified conclusions.</p>
+<p>The optional structural mapping uses H1 structure 7KNA as a related scaffold. The chain mapping reports 94.2% sequence identity and 85.3% reference coverage; 12 drift positions are absent from the model, and the structural report notes 27 reference/PDB amino-acid mismatches. Structural positions do not establish antigenic sites or effects.</p>
+</section>
+<section id="files-and-reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="files-and-reproducibility">Files and reproducibility</h2>
+<ul>
+<li><a href="results/passage_association.csv">Passage-association table</a></li>
+<li><a href="results/variation_by_subtype_season.csv">Variation by subtype and season</a></li>
+<li><a href="results/drift_detail.csv">Seasonal drift detail</a></li>
+<li><a href="results/phylogeny.nwk">Neighbor-joining tree</a> and <a href="results/phylogeny_metadata.csv">tree metadata</a></li>
+<li><a href="data/selected/selected_meta.csv">Selected metadata</a></li>
+<li><a href="results/validation_summary.txt">Pipeline validation summary</a> and <a href="results/structure_validation.txt">structural validation report</a></li>
+</ul>
+<p>The sequence and passage results are exploratory. In particular, the small number of egg-passaged records, incomplete passage and lineage annotations, and absence of independent antigenic measurements limit the conclusions.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

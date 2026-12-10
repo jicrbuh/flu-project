@@ -1,0 +1,11 @@
+VALIDATION PASSED
+variability_csv=variability.csv
+drift_csv=drift.csv
+drift_detail_csv=drift_detail.csv
+variation_by_subtype_season_csv=variation_by_subtype_season.csv
+passage_association_csv=passage_association.csv
+phylogeny_nwk=phylogeny.nwk
+numbering_map_csv=numbering_map.csv
+structural_drift_csv=structural_drift.csv
+structure_validation_txt=structure_validation.txt
+pymol_file=drift.pml

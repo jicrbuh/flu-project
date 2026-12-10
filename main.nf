@@ -13,9 +13,15 @@ def loadEntrezEmail() {
 
 params {
   email = loadEntrezEmail()
-  seasons = ['2021_22', '2022_23', '2023_24', '2024_25', '2025_26']
-  n_per_season = 10
+  subtype = 'H1N1'
+  seasons = [
+    '2016_17', '2017_18', '2018_19', '2019_20', '2020_21',
+    '2021_22', '2022_23', '2023_24', '2024_25', '2025_26'
+  ]
+  n_per_stratum = 10
   seed = 42
+  retmax = 0
+  run_structure = true
   min_length = 566
   signal_peptide_length = 17
   // For future seasons, store the season -> HA structure mapping in a config file or command-line override.
@@ -28,7 +34,15 @@ params {
 }
 
 workflow {
-  fetch_ch = Channel.fromList(params.seasons)
+  def run_structure = params.run_structure.toString().toBoolean()
+  if (params.subtype != 'H1N1' && params.reference == 'data/ref/ref_A_Missouri_11_2025.faa') {
+    error "A subtype-matched --reference is required when subtype is ${params.subtype}"
+  }
+  if (params.subtype != 'H1N1' && run_structure && params.pdb_id == '7KNA') {
+    error "A subtype-matched --pdb_id is required for structural analysis of ${params.subtype}; use --run_structure false to skip it"
+  }
+
+  fetch_ch = Channel.fromList(params.seasons.collect { season -> tuple(season, params.subtype) })
   fetched = fetch(fetch_ch)
 
   selected = select(fetched.collect())
@@ -38,20 +52,37 @@ workflow {
   ref_path = file("${projectDir}/${params.reference}")
   aln = align(selected_fasta, Channel.fromPath(ref_path))
   variability_out = variability(aln, selected_meta)
-  structure_file = fetch_structure()
-  numbering_out = numbering(Channel.fromPath(ref_path), structure_file)
-  structure_report_out = structure_report(variability_out.map { it[2] }, numbering_out.map { it[0] })
-  pymol_out = pymol(structure_report_out.map { it[0] })
-  validate(
-    variability_out.map { it[0] },
-    variability_out.map { it[1] },
-    variability_out.map { it[2] },
-    numbering_out.map { it[0] },
-    numbering_out.map { it[1] },
-    structure_report_out.map { it[0] },
-    structure_report_out.map { it[1] },
-    pymol_out
-  )
+  phylogeny_out = phylogeny(aln, selected_meta)
+  if (run_structure) {
+    structure_file = fetch_structure()
+    numbering_out = numbering(Channel.fromPath(ref_path), structure_file)
+    structure_report_out = structure_report(variability_out.map { it[2] }, numbering_out.map { it[0] })
+    pymol_out = pymol(structure_report_out.map { it[0] })
+    validate(
+      variability_out.map { it[0] },
+      variability_out.map { it[1] },
+      variability_out.map { it[2] },
+      variability_out.map { it[3] },
+      variability_out.map { it[4] },
+      phylogeny_out.map { it[0] },
+      phylogeny_out.map { it[1] },
+      numbering_out.map { it[0] },
+      numbering_out.map { it[1] },
+      structure_report_out.map { it[0] },
+      structure_report_out.map { it[1] },
+      pymol_out
+    )
+  } else {
+    validate_core(
+      variability_out.map { it[0] },
+      variability_out.map { it[1] },
+      variability_out.map { it[2] },
+      variability_out.map { it[3] },
+      variability_out.map { it[4] },
+      phylogeny_out.map { it[0] },
+      phylogeny_out.map { it[1] }
+    )
+  }
 }
 
 process fetch {
@@ -60,18 +91,21 @@ process fetch {
   publishDir 'data/raw', mode: 'copy'
 
   input:
-  val season
+  tuple val(season), val(subtype)
 
   output:
-  tuple path("${season}.faa"), path("${season}_meta.csv")
+  tuple path("${season}_${subtype.toLowerCase().replaceAll(/[^a-z0-9]+/, '_')}.faa"),
+        path("${season}_${subtype.toLowerCase().replaceAll(/[^a-z0-9]+/, '_')}_meta.csv")
 
   script:
+  def retmax_arg = params.retmax > 0 ? "--retmax ${params.retmax}" : ""
   """
   python3 ${projectDir}/scripts/01_fetch.py \
     --season ${season} \
+    --subtype "${subtype}" \
     --email "${params.email}" \
     --output-dir . \
-    --meta-output ${season}_meta.csv
+    ${retmax_arg}
   """
 }
 
@@ -82,12 +116,13 @@ process select {
   path raw_files
 
   output:
-  tuple path('selected_*.faa'), path('selected_meta.csv')
+  tuple path('selected_*.faa'), path('selected_meta.csv'),
+        path('eligible_sequences.faa'), path('eligible_meta.csv')
 
   script:
   """
   python3 ${projectDir}/scripts/02_select.py \
-    --n-per-season ${params.n_per_season} \
+    --n-per-stratum ${params.n_per_stratum} \
     --seed ${params.seed} \
     --min-length ${params.min_length} \
     --input-dir . \
@@ -120,7 +155,8 @@ process variability {
   path meta_csv
 
   output:
-  tuple path('variability.csv'), path('drift.csv'), path('drift_detail.csv')
+  tuple path('variability.csv'), path('drift.csv'), path('drift_detail.csv'),
+        path('variation_by_subtype_season.csv'), path('passage_association.csv')
 
   script:
   """
@@ -128,6 +164,25 @@ process variability {
     --alignment ${aln_fa} \
     --meta ${meta_csv} \
     --signal-peptide-length ${params.signal_peptide_length} \
+    --output-dir .
+  """
+}
+
+process phylogeny {
+  publishDir 'results', mode: 'copy'
+
+  input:
+  path aln_fa
+  path meta_csv
+
+  output:
+  tuple path('phylogeny.nwk'), path('phylogeny_metadata.csv')
+
+  script:
+  """
+  python3 ${projectDir}/scripts/11_phylogeny.py \
+    --alignment ${aln_fa} \
+    --meta ${meta_csv} \
     --output-dir .
   """
 }
@@ -194,6 +249,10 @@ process validate {
   path variability_csv
   path drift_csv
   path drift_detail_csv
+  path variation_by_subtype_season_csv
+  path passage_association_csv
+  path phylogeny_nwk
+  path phylogeny_metadata_csv
   path numbering_map_csv
   path numbering_check_txt
   path structural_drift_csv
@@ -213,6 +272,10 @@ required = [
     Path("${variability_csv}"),
     Path("${drift_csv}"),
     Path("${drift_detail_csv}"),
+    Path("${variation_by_subtype_season_csv}"),
+    Path("${passage_association_csv}"),
+    Path("${phylogeny_nwk}"),
+    Path("${phylogeny_metadata_csv}"),
     Path("${numbering_map_csv}"),
     Path("${numbering_check_txt}"),
     Path("${structural_drift_csv}"),
@@ -236,6 +299,7 @@ for csv_path in [
     Path("${variability_csv}"),
     Path("${drift_csv}"),
     Path("${drift_detail_csv}"),
+    Path("${variation_by_subtype_season_csv}"),
     Path("${structural_drift_csv}"),
 ]:
     with csv_path.open() as fh:
@@ -278,10 +342,68 @@ with Path(summary).open("w") as out:
     out.write("variability_csv=" + Path("${variability_csv}").name + chr(10))
     out.write("drift_csv=" + Path("${drift_csv}").name + chr(10))
     out.write("drift_detail_csv=" + Path("${drift_detail_csv}").name + chr(10))
+    out.write("variation_by_subtype_season_csv=" + Path("${variation_by_subtype_season_csv}").name + chr(10))
+    out.write("passage_association_csv=" + Path("${passage_association_csv}").name + chr(10))
+    out.write("phylogeny_nwk=" + Path("${phylogeny_nwk}").name + chr(10))
     out.write("numbering_map_csv=" + Path("${numbering_map_csv}").name + chr(10))
     out.write("structural_drift_csv=" + Path("${structural_drift_csv}").name + chr(10))
     out.write("structure_validation_txt=" + Path("${structure_validation_txt}").name + chr(10))
     out.write("pymol_file=" + Path("${pymol_file}").name + chr(10))
+
+print("VALIDATION PASSED")
+PY
+  """
+}
+
+process validate_core {
+  publishDir 'results', mode: 'copy'
+
+  input:
+  path variability_csv
+  path drift_csv
+  path drift_detail_csv
+  path variation_by_subtype_season_csv
+  path passage_association_csv
+  path phylogeny_nwk
+  path phylogeny_metadata_csv
+
+  output:
+  path 'validation_summary.txt'
+
+  script:
+  """
+  python3 - <<'PY'
+from pathlib import Path
+import csv
+
+required = [
+    Path("${variability_csv}"),
+    Path("${drift_csv}"),
+    Path("${drift_detail_csv}"),
+    Path("${variation_by_subtype_season_csv}"),
+    Path("${passage_association_csv}"),
+    Path("${phylogeny_nwk}"),
+    Path("${phylogeny_metadata_csv}"),
+]
+
+for path in required:
+    if not path.exists() or path.stat().st_size == 0:
+        raise SystemExit(f"missing or empty output: {path}")
+
+for path in [
+    Path("${variability_csv}"),
+    Path("${drift_csv}"),
+    Path("${drift_detail_csv}"),
+    Path("${variation_by_subtype_season_csv}"),
+]:
+    with path.open(newline="") as handle:
+        if sum(1 for _ in csv.reader(handle)) <= 1:
+            raise SystemExit(f"{path.name} has no data rows")
+
+with Path("validation_summary.txt").open("w") as output:
+    output.write("VALIDATION PASSED" + chr(10))
+    for path in required:
+        output.write(path.name + chr(10))
 
 print("VALIDATION PASSED")
 PY

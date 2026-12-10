@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>results-discussion – Flu HA drift</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Flu HA drift</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./project-overview.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="results-and-discussion" class="level1">
+<h1>Results and discussion</h1>
+<p>This document summarizes the current seasonal comparison and the main interpretation limits. The pipeline provides a reproducible sequence analysis and a structure mapping; it does not identify antigenic sites or establish antigenic effects.</p>
+<section id="seasonal-drift-by-ha-subunit-and-secondary-structure" class="level2">
+<h2 class="anchored" data-anchor-id="seasonal-drift-by-ha-subunit-and-secondary-structure">Seasonal drift by HA subunit and secondary structure</h2>
+<p>Published analyses describe the HA globular head as relatively variable and the stalk as comparatively conserved. For example, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4481277/">Mallajosyula et al.&nbsp;(2015)</a> reported greater conservation in the H3 stem than the head, and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5389886/">Nachbagauer and Krammer (2017)</a> review head variability and the stalk’s role in fusion. Antibody pressure and functional constraints are plausible contributors, but this is a general tendency, not a rule.</p>
+<p>To compare regions without treating “head/stalk” as a simple residue boundary, the 483 modeled chain-A positions are grouped by cleavage-defined subunit and PDB-annotated secondary structure. HA1 is mature positions 1–327 and HA2 starts at 328. HA1 is mostly head and HA2 mostly stalk, but neither is an exact anatomical head/stalk partition. The table gives the share of modeled positions in each group where at least one sampled sequence has a non-reference amino acid. The denominator in parentheses is the number of modeled positions in that group; <code>n</code> is the selected sequence count for that season.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Season</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">HA1 alpha helix (32)</th>
+<th style="text-align: right;">HA1 other (290)</th>
+<th style="text-align: right;">HA2 alpha helix (97)</th>
+<th style="text-align: right;">HA2 other (64)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2016_17</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3/32 (9.4%)</td>
+<td style="text-align: right;">24/290 (8.3%)</td>
+<td style="text-align: right;">4/97 (4.1%)</td>
+<td style="text-align: right;">2/64 (3.1%)</td>
+</tr>
+<tr class="even">
+<td>2017_18</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3/32 (9.4%)</td>
+<td style="text-align: right;">28/290 (9.7%)</td>
+<td style="text-align: right;">5/97 (5.2%)</td>
+<td style="text-align: right;">2/64 (3.1%)</td>
+</tr>
+<tr class="odd">
+<td>2018_19</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6/32 (18.8%)</td>
+<td style="text-align: right;">25/290 (8.6%)</td>
+<td style="text-align: right;">5/97 (5.2%)</td>
+<td style="text-align: right;">3/64 (4.7%)</td>
+</tr>
+<tr class="even">
+<td>2019_20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6/32 (18.8%)</td>
+<td style="text-align: right;">22/290 (7.6%)</td>
+<td style="text-align: right;">6/97 (6.2%)</td>
+<td style="text-align: right;">2/64 (3.1%)</td>
+</tr>
+<tr class="odd">
+<td>2020_21</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2/32 (6.2%)</td>
+<td style="text-align: right;">16/290 (5.5%)</td>
+<td style="text-align: right;">3/97 (3.1%)</td>
+<td style="text-align: right;">2/64 (3.1%)</td>
+</tr>
+<tr class="even">
+<td>2021_22</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2/32 (6.2%)</td>
+<td style="text-align: right;">20/290 (6.9%)</td>
+<td style="text-align: right;">4/97 (4.1%)</td>
+<td style="text-align: right;">3/64 (4.7%)</td>
+</tr>
+<tr class="odd">
+<td>2022_23</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0/32 (0.0%)</td>
+<td style="text-align: right;">18/290 (6.2%)</td>
+<td style="text-align: right;">5/97 (5.2%)</td>
+<td style="text-align: right;">3/64 (4.7%)</td>
+</tr>
+<tr class="even">
+<td>2023_24</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0/32 (0.0%)</td>
+<td style="text-align: right;">14/290 (4.8%)</td>
+<td style="text-align: right;">6/97 (6.2%)</td>
+<td style="text-align: right;">2/64 (3.1%)</td>
+</tr>
+<tr class="odd">
+<td>2024_25</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2/32 (6.2%)</td>
+<td style="text-align: right;">17/290 (5.9%)</td>
+<td style="text-align: right;">2/97 (2.1%)</td>
+<td style="text-align: right;">2/64 (3.1%)</td>
+</tr>
+<tr class="even">
+<td>2025_26</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0/32 (0.0%)</td>
+<td style="text-align: right;">16/290 (5.5%)</td>
+<td style="text-align: right;">1/97 (1.0%)</td>
+<td style="text-align: right;">0/64 (0.0%)</td>
+</tr>
+</tbody>
+</table>
+<p>This breakdown does not support a simple claim that all alpha helices are more conserved: HA1 helices were notably variable in 2018–19 and 2019–20, and HA2 helices are not consistently less variable than other HA2 positions. These are descriptive proportions from small, selected samples, not statistical tests. Only six qualifying sequences were available for 2016–17 and two for 2020–21. The site colors in the all-season protomer figure indicate the first sampled season in which a site differs from the Missouri reference; they do not show when a mutation arose or its fitness effect.</p>
+<p>The source values are in <a href="results/variability.csv"><code>results/variability.csv</code></a>. The structure coordinates and helix annotations are in <a href="data/structure/structure.cif"><code>data/structure/structure.cif</code></a>.</p>
+</section>
+<section id="pairwise-differences-between-seasons" class="level2">
+<h2 class="anchored" data-anchor-id="pairwise-differences-between-seasons">Pairwise differences between seasons</h2>
+<p>To measure how much the selected seasonal sequences differ from one another, all sequence pairs were compared in the existing multiple-sequence alignment. The analysis includes 88 sequences across ten seasons: six from 2016–17, two from 2020–21, and ten from each other season. This yields 3,828 sequence pairs. Every pair has 566 comparable amino acids, with no gaps or terminal coverage differences in these alignments.</p>
+<p>The table gives the mean distance between samples in each consecutive season pair. For example, 2016–17 versus 2017–18 compares all 6 × 10 = 60 cross-season pairs; comparisons with 2020–21 have only 20 pairs because only two sequences were available for that season.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Consecutive seasons</th>
+<th style="text-align: right;">Sequence pairs</th>
+<th style="text-align: right;">Mean substitutions</th>
+<th style="text-align: right;">Mean identity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2016–17 vs 2017–18</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">8.867</td>
+<td style="text-align: right;">98.434%</td>
+</tr>
+<tr class="even">
+<td>2017–18 vs 2018–19</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">8.940</td>
+<td style="text-align: right;">98.421%</td>
+</tr>
+<tr class="odd">
+<td>2018–19 vs 2019–20</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">11.020</td>
+<td style="text-align: right;">98.053%</td>
+</tr>
+<tr class="even">
+<td>2019–20 vs 2020–21</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">9.900</td>
+<td style="text-align: right;">98.251%</td>
+</tr>
+<tr class="odd">
+<td>2020–21 vs 2021–22</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">9.700</td>
+<td style="text-align: right;">98.286%</td>
+</tr>
+<tr class="even">
+<td>2021–22 vs 2022–23</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">14.810</td>
+<td style="text-align: right;">97.383%</td>
+</tr>
+<tr class="odd">
+<td>2022–23 vs 2023–24</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">8.620</td>
+<td style="text-align: right;">98.477%</td>
+</tr>
+<tr class="even">
+<td>2023–24 vs 2024–25</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">11.270</td>
+<td style="text-align: right;">98.009%</td>
+</tr>
+<tr class="odd">
+<td>2024–25 vs 2025–26</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">10.610</td>
+<td style="text-align: right;">98.125%</td>
+</tr>
+</tbody>
+</table>
+<p>Within-season mean distances range from 3.000 substitutions in 2020–21 (one pair only) to 9.933 in 2024–25. The most separated season pair in the matrix is 2016–17 versus 2025–26: 37.167 mean substitutions and 93.434% mean identity across 60 pairs. All 55 season-pair group summaries and the full pairwise data are in <a href="results/year_comparison/"><code>results/year_comparison/</code></a>; the analysis can be rerun with <a href="scripts/10_year_pairwise.py"><code>scripts/10_year_pairwise.py</code></a>. The matrix labels use <code>seasonal_isolate_</code> for every row and column: none of these seasonal groups is a recombinant vaccine product.</p>
+<p>These are descriptive sequence distances among a small, selected set, not population-level estimates, statistical tests, evidence of antigenic change, or comparisons of vaccine platforms. Sequence pairs are not independent observations because each sequence appears in many pairs, and the sample sizes are especially limited for 2016–17 and 2020–21. The values measure substitutions in the aligned HA sequences, not functional or immune escape effects.</p>
+</section>
+<section id="pilot-vaccine-reference-comparison-202223-h1n1pdm09" class="level2">
+<h2 class="anchored" data-anchor-id="pilot-vaccine-reference-comparison-202223-h1n1pdm09">Pilot vaccine-reference comparison: 2022–23 H1N1pdm09</h2>
+<p>For the 2022–23 Northern Hemisphere season, WHO recommended an A/Victoria/2570/2019-like virus for egg-based vaccines and an A/Wisconsin/588/2019-like virus for cell- or recombinant-based vaccines (<a href="https://www.who.int/publications/m/item/recommended-composition-of-influenza-virus-vaccines-for-use-in-the-2022-2023-northern-hemisphere-influenza-season">WHO recommendation, 25 February 2022</a>). Public 566-aa HA translations of those named reference isolates are available from GenBank: OQ719015.1 and OR533781.1. The source accessions, platform labels, and provenance are recorded in <a href="data/vaccine/2022_23_h1n1_manifest.csv"><code>data/vaccine/2022_23_h1n1_manifest.csv</code></a>; the sequences are in <a href="data/vaccine/2022_23_h1n1_references.faa"><code>data/vaccine/2022_23_h1n1_references.faa</code></a>.</p>
+<p>These are sequences of the named reference isolates, not verified sequences of the specific WHO candidate vaccine viruses or of manufactured vaccine antigens. WHO’s recommendation is for a virus “like” the named strain, so this is a first-pass sequence proxy. The specific <a href="https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations/seasonal-influenza-candidate-vaccine-viruses">candidate vaccine virus records</a> remain to be checked.</p>
+<p>The two references were aligned separately against the project’s ten selected 2022–23 HA sequences. Those samples span 15 December 2022 to 5 August 2023 and are geographically uneven (eight Michigan, two China). Compared with the egg-based reference, the samples have 8–17 amino-acid substitutions (97.00–98.59% identity); compared with the cell/recombinant-based reference, they have 7–16 substitutions (97.17–98.76% identity). The alignments contain 566 comparable amino acids and no gaps. All ten samples differ from both references at mature positions 54, 186, 189, 224, and 259; all ten also differ from the egg-based reference at position 223.</p>
+<p>These are sequence differences in a small selected sample, not an antigenic match assessment. Per-sample summaries are in <a href="results/vaccine_comparison/2022_23/sequence_summary.csv"><code>results/vaccine_comparison/2022_23/sequence_summary.csv</code></a>; per-site comparisons are in the <code>egg_based</code> and <code>cell_recombinant_based</code> subdirectories.</p>
+</section>
+<section id="reference-numbering-and-structural-mapping" class="level2">
+<h2 class="anchored" data-anchor-id="reference-numbering-and-structural-mapping">Reference numbering and structural mapping</h2>
+<p>The default reference, <a href="data/ref/ref_A_Missouri_11_2025.faa"><code>data/ref/ref_A_Missouri_11_2025.faa</code></a>, is GenBank accession <a href="https://www.ncbi.nlm.nih.gov/nuccore/PV502848.1?report=genbank">PV502848.1</a>. Its feature table annotates the HA coding sequence at nucleotides 21–1721 and the signal peptide at 21–71. GenBank coordinates are 1-based and inclusive: the signal peptide is 51 nucleotides, or 17 amino acids. Nucleotides 1–20 are upstream noncoding sequence. The annotation supports starting signal-peptide-adjusted numbering at reference amino acid 18.</p>
+<p>The record annotates HA1 at nucleotides 72–1052 and HA2 at 1053–1718. Project mature numbering stays continuous across the HA0 cleavage site; it does not restart for HA2. These are GenBank annotations, not cleavage measurements by this workflow. Mapping aligns the reference to modeled PDB residues and reports actual residue IDs rather than applying a fixed offset. Positions absent from the structure remain marked as unmodeled. The mapping does not validate the GenBank feature annotations or infer antigenic sites.</p>
+</section>
+<section id="structural-scaffold-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="structural-scaffold-limitations">Structural scaffold limitations</h2>
+<p>The current scaffold is PDB <code>7KNA</code>, not a structure of the Missouri reference. The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8269962/">7KNA study</a> reports a Y98F substitution in its influenza A HA constructs to facilitate production, with minimal impact on antigenicity. Prior work found that Y98F reduces receptor-mediated binding and hemagglutination while preserving binding by tested HA-specific antibodies (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3993745/">Whittle et al., 2014</a>). In this project’s <a href="results/numbering_map.csv"><code>results/numbering_map.csv</code></a>, the site is Missouri reference 108 (Y), project mature 91, and 7KNA author residue 101 (F). This is an engineered construct difference, not a seasonal mutation; the paper’s Y98F label uses another numbering scheme.</p>
+<p><a href="https://www.rcsb.org/structure/9GSP">PDB 9GSP</a> is a candidate to evaluate as an alternative or supplementary H1 scaffold. It is A/Victoria/2570/2019, not an exact A/Missouri/11/2025 structure; the current comparison reports 96.6% identity and 488 modeled CA-bearing residues in chain A. Before replacing 7KNA, verify subtype and chain identity, sequence coverage, residue mapping, and whether the structure is experimental. Preserve mismatch and unmodeled-position reporting rather than treating a related PDB sequence as identical to Missouri.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jicrbuh\.github\.io\/flu-project\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
