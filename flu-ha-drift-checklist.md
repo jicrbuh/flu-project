@@ -46,6 +46,59 @@ Related: [Compugen role](https://cgen.com/careers/career-detail/default.aspx?uid
 - [ ] Identify variable positions; note which changed in which season
 - [ ] Separate egg-adaptation changes from genuine antigenic drift where possible
 
+## Current analysis review and next steps (2026-12-09)
+
+### Problems / interpretation limits
+- [ ] Answer the headline question: test whether variation differs between HA
+  head and stem, and between known antigenic sites and other positions. Current
+  passage comparisons and the tree do not answer this.
+- [ ] Revisit the meaning of “drift.” Current seasonal counts are distances from
+  the 2025 Missouri reference, so older clade-defining substitutions may be
+  counted even when fixed within a clade. Report first-seen changes or
+  consecutive-season consensus changes, preferably within clade.
+- [ ] Improve lineage assignment before clade-specific interpretation. The
+  selected metadata currently has 322/323 records with unknown lineage and one
+  explicit `swl` label. Check Nextclade's available H1N1pdm HA datasets
+  (`nextclade dataset list`), verify the `swl` record as a possible swine-variant
+  human infection, and identify non-pdm09 sequences before analysis.
+- [ ] Use the full eligible set where appropriate. Position-level counting for
+  19,808 sequences of 566 aa should be feasible; reserve capped stratified
+  sampling for analyses that need balanced samples, such as the current tree,
+  and document the reason for each sampling choice.
+- [ ] Treat egg comparisons as exploratory. Reproduce the reported Fisher exact
+  tests for E235D (5/8 egg vs 1/10 original; reported p≈0.043) and Q223R
+  (3/6 egg vs 0/10; reported p≈0.036), and correct for testing across positions
+  and seasons. Verify and cite the published report of Q223R as an egg-adaptation
+  positive control. Treat E235D as a lead until independently supported.
+- [ ] Account for recent-season incompleteness: GenBank submission lag may make
+  2025–26 counts thin; report retrieval date and denominators.
+- [ ] Check PDB 9GSP on RCSB (title, experimental method, construct, and chain
+  sequence) before deciding whether to add or switch from 7KNA. Keep mismatch
+  and unmodeled-position reporting for any structure.
+
+### Next steps, in order
+1. [ ] Run Nextclade on HA sequences, first checking available datasets; add
+   per-sequence clade and substitution annotations, then flag/exclude
+   non-pdm09 records according to documented criteria.
+2. [ ] Rebuild seasonal drift outputs as first-seen and consecutive-season
+   changes, stratified by clade where possible; distinguish these from distance
+   to the 2025 reference.
+3. [ ] Test head-versus-stem and antigenic-site variation: normalize by region
+   length, compare with a permutation null, add relative surface exposure, and
+   include a cited published antigenic-site map.
+4. [ ] Extend egg/cell passage comparisons within clade, use the full eligible
+   comparison set where appropriate, and correct for multiple testing. Use
+   Q223R as a positive-control candidate only after verifying its source.
+5. [ ] Evaluate 9GSP as an alternative or supplementary structure and retain
+   coverage, mismatch, and unmodeled-residue checks.
+6. [ ] Record the exact Entrez query, retrieval date, and complete eligible
+   accession list; add a submitting-laboratory acknowledgment table.
+7. [ ] Repository/release hygiene: investigate GitHub's reported 97% HTML
+   language mix and check for committed rendered output; keep generated site
+   output ignored unless intentionally publishing it. Add a LICENSE, repository
+   description and topics, virtual-environment setup instructions, and a
+   version tag for each published analysis.
+
 ## Structure mapping
 - [ ] Pick an HA structure from the PDB for the chosen subtype
 - [ ] Check numbering (H3 numbering convention vs PDB resi; verify with a landmark residue, same lesson as Chothia/PyMOL mismatch)
