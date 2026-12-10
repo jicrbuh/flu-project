@@ -51,6 +51,84 @@ The source values are in [`results/variability.csv`](results/variability.csv).
 The structure coordinates and helix annotations are in
 [`data/structure/structure.cif`](data/structure/structure.cif).
 
+## Pairwise differences between seasons
+
+To measure how much the selected seasonal sequences differ from one another,
+all sequence pairs were compared in the existing multiple-sequence alignment.
+The analysis includes 88 sequences across ten seasons: six from 2016–17, two
+from 2020–21, and ten from each other season. This yields 3,828 sequence pairs.
+Every pair has 566 comparable amino acids, with no gaps or terminal coverage
+differences in these alignments.
+
+The table gives the mean distance between samples in each consecutive season
+pair. For example, 2016–17 versus 2017–18 compares all 6 × 10 = 60 cross-season
+pairs; comparisons with 2020–21 have only 20 pairs because only two sequences
+were available for that season.
+
+| Consecutive seasons | Sequence pairs | Mean substitutions | Mean identity |
+| --- | ---: | ---: | ---: |
+| 2016–17 vs 2017–18 | 60 | 8.867 | 98.434% |
+| 2017–18 vs 2018–19 | 100 | 8.940 | 98.421% |
+| 2018–19 vs 2019–20 | 100 | 11.020 | 98.053% |
+| 2019–20 vs 2020–21 | 20 | 9.900 | 98.251% |
+| 2020–21 vs 2021–22 | 20 | 9.700 | 98.286% |
+| 2021–22 vs 2022–23 | 100 | 14.810 | 97.383% |
+| 2022–23 vs 2023–24 | 100 | 8.620 | 98.477% |
+| 2023–24 vs 2024–25 | 100 | 11.270 | 98.009% |
+| 2024–25 vs 2025–26 | 100 | 10.610 | 98.125% |
+
+Within-season mean distances range from 3.000 substitutions in 2020–21 (one
+pair only) to 9.933 in 2024–25. The most separated season pair in the matrix is
+2016–17 versus 2025–26: 37.167 mean substitutions and 93.434% mean identity
+across 60 pairs. All 55 season-pair group summaries and the full pairwise data
+are in [`results/year_comparison/`](results/year_comparison/); the analysis can
+be rerun with [`scripts/10_year_pairwise.py`](scripts/10_year_pairwise.py).
+The matrix labels use `seasonal_isolate_` for every row and column: none of
+these seasonal groups is a recombinant vaccine product.
+
+These are descriptive sequence distances among a small, selected set, not
+population-level estimates, statistical tests, evidence of antigenic change,
+or comparisons of vaccine platforms. Sequence pairs are not independent
+observations because each sequence appears in many pairs, and the sample sizes
+are especially limited for 2016–17 and 2020–21. The values measure substitutions
+in the aligned HA sequences, not functional or immune escape effects.
+
+## Pilot vaccine-reference comparison: 2022–23 H1N1pdm09
+
+For the 2022–23 Northern Hemisphere season, WHO recommended an
+A/Victoria/2570/2019-like virus for egg-based vaccines and an
+A/Wisconsin/588/2019-like virus for cell- or recombinant-based vaccines
+([WHO recommendation, 25 February 2022](https://www.who.int/publications/m/item/recommended-composition-of-influenza-virus-vaccines-for-use-in-the-2022-2023-northern-hemisphere-influenza-season)).
+Public 566-aa HA translations of those named reference isolates are available
+from GenBank: OQ719015.1 and OR533781.1. The source accessions, platform labels,
+and provenance are recorded in
+[`data/vaccine/2022_23_h1n1_manifest.csv`](data/vaccine/2022_23_h1n1_manifest.csv);
+the sequences are in
+[`data/vaccine/2022_23_h1n1_references.faa`](data/vaccine/2022_23_h1n1_references.faa).
+
+These are sequences of the named reference isolates, not verified sequences
+of the specific WHO candidate vaccine viruses or of manufactured vaccine
+antigens. WHO's recommendation is for a virus “like” the named strain, so this
+is a first-pass sequence proxy. The specific
+[candidate vaccine virus records](https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations/seasonal-influenza-candidate-vaccine-viruses)
+remain to be checked.
+
+The two references were aligned separately against the project's ten selected
+2022–23 HA sequences. Those samples span 15 December 2022 to 5 August 2023 and
+are geographically uneven (eight Michigan, two China). Compared with the
+egg-based reference, the samples have 8–17 amino-acid substitutions (97.00–98.59%
+identity); compared with the cell/recombinant-based reference, they have 7–16
+substitutions (97.17–98.76% identity). The alignments contain 566 comparable
+amino acids and no gaps. All ten samples differ from both references at mature
+positions 54, 186, 189, 224, and 259; all ten also differ from the egg-based
+reference at position 223.
+
+These are sequence differences in a small selected sample, not an antigenic
+match assessment. Per-sample summaries are in
+[`results/vaccine_comparison/2022_23/sequence_summary.csv`](results/vaccine_comparison/2022_23/sequence_summary.csv);
+per-site comparisons are in the `egg_based` and `cell_recombinant_based`
+subdirectories.
+
 ## Reference numbering and structural mapping
 
 The default reference,

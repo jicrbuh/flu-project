@@ -20,20 +20,29 @@ Related: [Compugen role](https://cgen.com/careers/career-detail/default.aspx?uid
   - [x] got H1N1 PV502848.1 - (A/Missouri/11/2025(H1N1)) segment 4 hemagglutinin -  https://www.ncbi.nlm.nih.gov/nuccore/PV502848.1?report=fasta
 - [ ] Pull HA sequences from past seasons from open sources first: NCBI Virus / Influenza Virus Resource (GenBank), BV-BRC. NOTE: Nextstrain seasonal flu builds use GISAID data and are restricted in re-sharing, so they are NOT a fully open source (earlier note here was wrong). Check what the tree page's 'Download Data' offers
 - [ ] Check GenBank/BV-BRC coverage of the 2026-27 strains and subclade K (recent strains may be missing)
-- [ ] Choose one subtype to start (H1N1pdm09 or H3N2)
+- [x] Start with H1N1pdm09; use 2022-23 as the one-season pilot
 
-## Vaccine-strain comparison (next analysis)
+## Vaccine-strain comparison
 - [x] Confirm WHO's Northern Hemisphere vaccine-composition archive covers the project seasons and links candidate vaccine virus records: [recommendations](https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations) and [candidate vaccine viruses](https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations/seasonal-influenza-candidate-vaccine-viruses)
-- [ ] Start with H1N1pdm09 and Northern Hemisphere seasons to match the current project
-- [ ] Build a season-indexed table of WHO recommended strain names, egg- and cell-derived candidate viruses where listed, sequence accessions, and source links; distinguish WHO recommendations from final country-specific vaccine composition
-- [ ] Retrieve each candidate virus HA amino-acid sequence from an open source and record its accession and provenance; the 2026-27 A/Missouri/11/2025 sequence is already available as GenBank PV502848.1
-- [ ] Align each season's vaccine-candidate HA sequence with that season's sampled HA sequences; report sequence differences and their prevalence using the project's mature numbering
+- [x] Record the 2022-23 Northern Hemisphere WHO recommendations, including the egg- and cell/recombinant-based H1N1-like strains and source links; distinguish WHO recommendations from country-specific vaccine composition
+- [x] Retrieve public GenBank HA translations for the named reference isolates A/Victoria/2570/2019 (OQ719015.1) and A/Wisconsin/588/2019 (OR533781.1); the 2026-27 A/Missouri/11/2025 sequence is also available as PV502848.1
+- [x] Implement an optional all-vs-all workflow for comparing wild-type HA sequences with vaccine-product sequences within manifest-defined groups, without requiring parent links
+- [x] Retrieve the WHO-listed 2022-23 cell-derived CVV HA: A/Wisconsin/588/2019 (MDCK-derived), EPI_ISL_404460, is publicly cross-referenced by GenBank MT058831.1 (protein QIA58836.1; passage C1); its HA translation matches the reference protein WMW30925.1 exactly
+- [ ] Retrieve the exact 2022-23 egg-derived seed HA for the A/Victoria/2570/2019-like recommendation; no IVR-215 GenBank record was found, and the WHO egg page does not expose a sequence
+- [ ] Obtain the actual 2022-23 recombinant HA construct sequence; WHO recommends that it closely match A/Wisconsin/588/2019 (MDCK-derived), but the report does not provide the manufactured antigen sequence, so OR533781.1 remains a reference proxy
+- [ ] Compare each egg seed HA or recombinant antigen sequence with its matched non-egg parental strain; do not treat the distinct A/Victoria and A/Wisconsin references as a controlled platform comparison
+- [x] Align both 2022-23 reference sequences with the ten selected seasonal HA sequences; save per-sample and per-site sequence comparisons in `results/vaccine_comparison/2022_23/`
+- [ ] Expand the comparison to additional seasons after validating this pilot
 - [ ] Search the PDB for an exact strain/construct when useful; record sequence coverage, construct truncations or stabilizing mutations, and whether it is an experimental structure. If none is suitable, map onto a related H1 scaffold and label it as such
-- [ ] Treat sequence similarity as a sequence-based comparison, not proof of antigenic match; add HI/neutralization or other antigenic assay evidence separately if available
+- [ ] Retrieve an HA-specific monoclonal antibody example, starting with CR6261 (PDB 3GBN) or FI6v3 (PDB 3ZTN); save antibody chain sequences as FASTA and the antibody–HA complex as mmCIF, with source and chain metadata
+- [x] Document that sequence similarity is not proof of antigenic match
+- [ ] Add HI/neutralization or other antigenic assay evidence separately if available
 
 ## Sequence analysis
 - [ ] Install MAFFT and Biopython
-- [ ] Align HA sequences across seasons
+- [x] Align HA sequences across seasons
+- [x] Compare selected HA sequences within and between seasons; save pairwise
+  distances and season-pair summaries under `results/year_comparison/`
 - [ ] Identify variable positions; note which changed in which season
 - [ ] Separate egg-adaptation changes from genuine antigenic drift where possible
 
@@ -44,6 +53,7 @@ Related: [Compugen role](https://cgen.com/careers/career-detail/default.aspx?uid
 - [ ] Mark known antigenic sites / receptor-binding site (look up published epitope maps)
 - [ ] Check: do drifting positions cluster on the head near epitopes? Is the stem conserved?
 - [ ] Overlay an antibody-bound HA structure (head-binding vs stem-binding) and see which variable positions fall in the footprint
+- [ ] Map the experimentally observed antibody-contact footprint onto the current H1 reference; account for HA subtype, sequence differences, and any truncated HA construct (3GBN is an older H1 stem fragment)
 
 ## Writeup
 - [ ] Put pipeline in a GitHub repo (alignment script, mapping script, PyMOL session)

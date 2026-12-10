@@ -47,6 +47,33 @@ Key outputs include:
 - `results/structural_drift.csv` — drift data joined to structure coordinates
 - `results/structure_validation.txt` — mapping coverage and validation summary
 
+## Compare seasonal HA sequences
+
+After running the seasonal workflow, compare every selected HA sequence pair
+within and between seasons:
+
+```bash
+python3 scripts/10_year_pairwise.py
+```
+
+The script uses `results/aln.faa` and `data/selected/selected_meta.csv`. It
+filters the alignment to the metadata-listed seasonal sequences, excluding any
+reference-only records. Outputs are written to `results/year_comparison/`:
+
+- `sequence_pairwise_distances.csv` — one row per sequence pair
+- `season_pair_summary.csv` — distance distributions for every within-season
+  and between-season group
+- `mean_substitution_matrix.csv` and `mean_identity_matrix.csv` — season-by-
+  season averages; row and column labels begin with `seasonal_isolate_` to
+  distinguish these isolates from vaccine-product sequences. Diagonal cells
+  show within-season diversity.
+
+Only unambiguous amino acids in the shared alignment region contribute to
+identity and substitution counts. Terminal coverage and internal indels are
+reported separately. These descriptive comparisons are not independent
+statistical samples: sequences are reused across pairs, and the selected
+sequence counts vary by season.
+
 ## Generate structure figures
 
 ```bash
@@ -65,3 +92,31 @@ quarto preview
 
 The Quarto site is configured in [`_quarto.yml`](_quarto.yml); its results page
 is [`index.qmd`](index.qmd).
+
+## Compare wild-type and vaccine HA sequence sets
+
+The optional `vaccine_adaptation.nf` workflow compares every wild-type HA with
+every vaccine-product HA in the same `comparison_group` and subtype. The
+unaligned amino-acid FASTA may contain multiple sequences; each FASTA ID must
+have one row in the
+[manifest template](data/vaccine/vaccine_adaptation_manifest.template.csv).
+Use `wild_type` or `vaccine_product` for `sequence_role`, and provide sequence
+provenance. Season, subtype, platform, source, and accession are recorded for
+each sequence. No parent relationship is assumed.
+
+```bash
+nextflow run vaccine_adaptation.nf \
+  --sequences data/vaccine/ha_sets.faa \
+  --manifest data/vaccine/ha_sets.csv \
+  --outdir results/vaccine_adaptation/2022_23
+
+```
+
+Each group/subtype produces the full wild-type × vaccine-product comparison
+set. `pairwise_summary.csv` contains one row per comparison, and
+`site_differences.csv` lists substitutions and internal indels. Terminal
+sequence coverage differences are reported separately, not counted as
+mutations. The wild-type sequence anchors mature numbering using the configured
+17-residue signal-peptide offset. Recommendation-reference sequences are
+proxies, not verified product sequences, unless their product identity is
+confirmed.

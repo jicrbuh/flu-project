@@ -5,9 +5,9 @@ ENTREZ_EMAIL ?= $(shell [ -f .env ] && grep -E '^ENTREZ_EMAIL=' .env 2>/dev/null
 
 all: results/drift.pml
 
-fetch: data/raw/2025_26.faa
+fetch: data/raw/2025_26_h1n1.faa
 
-select: data/selected/selected_2025_26.faa
+select: data/selected/selected_2025_26_h1n1.faa
 
 align: results/aln.faa
 
@@ -19,24 +19,24 @@ structure-report: results/structural_drift.csv
 
 pymol: results/drift.pml
 
-data/raw/2025_26.faa:
+data/raw/2025_26_h1n1.faa:
 	@test -n "$(ENTREZ_EMAIL)" || { echo "Set ENTREZ_EMAIL in .env before running make fetch"; exit 1; }
 	mkdir -p data/raw
-	$(PYTHON) scripts/01_fetch.py --season 2025_26 --email "$(ENTREZ_EMAIL)" --output-dir data/raw --meta-output data/raw/2025_26_meta.csv
+	$(PYTHON) scripts/01_fetch.py --season 2025_26 --subtype H1N1 --email "$(ENTREZ_EMAIL)" --output-dir data/raw
 
-data/raw/2025_26_meta.csv: data/raw/2025_26.faa
+data/raw/2025_26_h1n1_meta.csv: data/raw/2025_26_h1n1.faa
 	@test -s $@
 
-data/selected/selected_2025_26.faa: data/raw/2025_26.faa data/raw/2025_26_meta.csv scripts/02_select.py
+data/selected/selected_2025_26_h1n1.faa: data/raw/2025_26_h1n1.faa data/raw/2025_26_h1n1_meta.csv scripts/02_select.py
 	mkdir -p data/selected
-	$(PYTHON) scripts/02_select.py --n-per-season 10 --seed 42 --min-length 566 --input-dir data/raw --output-dir data/selected
+	$(PYTHON) scripts/02_select.py --n-per-stratum 10 --seed 42 --min-length 566 --input-dir data/raw --output-dir data/selected
 
-data/selected/selected_meta.csv: data/selected/selected_2025_26.faa
+data/selected/selected_meta.csv: data/selected/selected_2025_26_h1n1.faa
 	@test -s $@
 
-results/all.faa: data/ref/ref_A_Missouri_11_2025.faa data/selected/selected_2025_26.faa
+results/all.faa: data/ref/ref_A_Missouri_11_2025.faa data/selected/selected_2025_26_h1n1.faa
 	mkdir -p results
-	cat data/ref/ref_A_Missouri_11_2025.faa data/selected/selected_*.faa > results/all.faa
+	cat data/ref/ref_A_Missouri_11_2025.faa data/selected/selected_2025_26_h1n1.faa > results/all.faa
 
 results/aln.faa: results/all.faa
 	mafft --auto results/all.faa > results/aln.faa

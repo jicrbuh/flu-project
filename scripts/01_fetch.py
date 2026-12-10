@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -20,6 +21,52 @@ from Bio import Entrez, SeqIO
 ENTREZ_FETCH_BATCH_SIZE = 200
 ENTREZ_RET_TYPE = "gb"
 ENTREZ_RET_MODE = "text"
+METADATA_COLUMNS = [
+    "id",
+    "accession",
+    "isolate_identifier",
+    "strain",
+    "subtype",
+    "lineage",
+    "collection_date",
+    "season",
+    "host",
+    "passage_type",
+    "passage_history",
+    "passage_number",
+    "vaccine_seed_status",
+    "source",
+    "publication",
+    "passage",
+    "country",
+]
+
+
+SUBTYPE_TERMS = {
+    "H1N1": '"Influenza A virus"[Organism] AND H1N1[All Fields] AND hemagglutinin[All Fields]',
+    "H3N2": '"Influenza A virus"[Organism] AND H3N2[All Fields] AND hemagglutinin[All Fields]',
+    "B/Victoria": '"Influenza B virus"[Organism] AND Victoria[All Fields] AND hemagglutinin[All Fields]',
+}
+
+PASSAGE_HISTORY_KEYS = (
+    "lab_host",
+    "passage",
+    "passage_history",
+    "isolation_source",
+    "note",
+)
+
+CLINICAL_PATTERN = re.compile(
+    r"\b(?:clinical specimen|patient specimen|nasopharyngeal swab|"
+    r"nasal swab|throat swab|oropharyngeal swab|respiratory specimen)\b",
+    re.IGNORECASE,
+)
+EGG_PATTERN = re.compile(r"\b(?:eggs?|embryonated egg)\b", re.IGNORECASE)
+CELL_PATTERN = re.compile(
+    r"\b(?:cell culture|cells?|MDCK|SIAT|Vero|LLC[- ]MK2|"
+    r"primary kidney|tissue culture)\b",
+    re.IGNORECASE,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -27,9 +74,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--season", required=True, help="Season label, e.g. 2024_25")
     parser.add_argument("--email", required=True, help="Email for Entrez requests")
     parser.add_argument("--output-dir", default=".", type=Path, help="Directory for the season FASTA and metadata")
-    # Keep the initial fetch budget small for development work; we can raise this later if we
-    # need broader seasonal coverage or more sequence diversity for a given season.
-    parser.add_argument("--retmax", type=int, default=100, help="Maximum number of records to fetch before final filtering")
+    parser.add_argument(
+        "--retmax",
+        type=int,
+        default=None,
+        help="Optional maximum number of candidate records to fetch (default: all candidates)",
+    )
+    parser.add_argument("--subtype", choices=SUBTYPE_TERMS, default="H1N1")
+    parser.add_argument("--lineage", default="unknown", help="Lineage label when the source provides no lineage")
     parser.add_argument("--term", default=None, help="Optional override for the Entrez search term")
     parser.add_argument("--meta-output", default=None, type=Path, help="Optional explicit metadata path to write for this season")
     return parser.parse_args()
@@ -49,36 +101,131 @@ def is_human_host(host_value: str) -> bool:
     return normalized in {"homo sapiens", "human"}
 
 
-def build_default_term(season: str) -> str:
-    year0, start, end = parse_season(season)
+def build_default_term(season: str, subtype: str) -> str:
+    _, start, end = parse_season(season)
     return (
-        '"Influenza A virus"[Organism] AND H1N1[All Fields] AND hemagglutinin[All Fields] '
-        f'AND Homo sapiens[All Fields] AND {start.strftime("%Y/%m/%d")}:{end.strftime("%Y/%m/%d")}[PDAT]'
+        f'{SUBTYPE_TERMS[subtype]} AND Homo sapiens[All Fields] '
+        f'AND {start.strftime("%Y/%m/%d")}:{end.strftime("%Y/%m/%d")}[PDAT]'
     )
+
+
+def qualifier_value(qualifiers: dict[str, list[str]], key: str, default: str = "unknown") -> str:
+    values = qualifiers.get(key, [])
+    return str(values[0]).strip() if values and str(values[0]).strip() else default
+
+
+def passage_history(qualifiers: dict[str, list[str]]) -> str:
+    values = [
+        str(value).strip()
+        for key in PASSAGE_HISTORY_KEYS
+        for value in qualifiers.get(key, [])
+        if str(value).strip()
+    ]
+    return " | ".join(dict.fromkeys(values)) or "unknown"
+
+
+def classify_passage(history: str) -> str:
+    if history == "unknown":
+        return "unknown"
+    has_egg = EGG_PATTERN.search(history) is not None
+    has_cell = CELL_PATTERN.search(history) is not None
+    if has_egg and has_cell:
+        return "unknown"
+    if has_egg:
+        return "egg_passaged"
+    if has_cell:
+        return "cell_passaged"
+    if CLINICAL_PATTERN.search(history):
+        return "clinical"
+    return "unknown"
+
+
+def extract_passage_number(history: str) -> str:
+    match = re.search(r"\bpassage(?: number)?\s*[-:#]?\s*(\d+)\b", history, re.IGNORECASE)
+    if match is None:
+        match = re.search(r"\b(?:E|P|C)\s*[-:#]?\s*(\d+)\b", history, re.IGNORECASE)
+    return match.group(1) if match else "unknown"
+
+
+def infer_lineage(qualifiers: dict[str, list[str]], fallback: str) -> str:
+    explicit = qualifier_value(qualifiers, "lineage", default="")
+    if explicit:
+        return explicit
+    text = " ".join(
+        str(value)
+        for key in ("strain", "serotype", "note")
+        for value in qualifiers.get(key, [])
+    )
+    if re.search(r"\bVictoria\b", text, re.IGNORECASE):
+        return "Victoria"
+    if re.search(r"\bYamagata\b", text, re.IGNORECASE):
+        return "Yamagata"
+    if re.search(r"\bpdm(?:09)?\b", text, re.IGNORECASE):
+        return "A(H1N1)pdm09"
+    return fallback
+
+
+def vaccine_seed_status(qualifiers: dict[str, list[str]]) -> str:
+    text = " ".join(
+        str(value).lower()
+        for key in ("vaccine_seed", "vaccine", "note")
+        for value in qualifiers.get(key, [])
+    )
+    if re.search(r"\b(?:not|non)[ -]vaccine seed\b", text):
+        return "no"
+    if re.search(r"\bvaccine seed\b|\bseed virus\b", text):
+        return "yes"
+    return "unknown"
+
+
+def publication_title(record) -> str:
+    titles = [
+        reference.title.strip()
+        for reference in record.annotations.get("references", [])
+        if reference.title and reference.title.strip()
+    ]
+    return " | ".join(dict.fromkeys(titles)) or "unknown"
+
+
+def subtype_slug(subtype: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", subtype.lower()).strip("_")
+
+
+def matches_subtype(subtype: str, record_text: str) -> bool:
+    if subtype == "H1N1":
+        return re.search(r"\bH1N1\b", record_text, re.IGNORECASE) is not None
+    if subtype == "H3N2":
+        return re.search(r"\bH3N2\b", record_text, re.IGNORECASE) is not None
+    return re.search(r"\bVictoria\b", record_text, re.IGNORECASE) is not None
 
 
 def main() -> int:
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    term = args.term or build_default_term(args.season)
-    year0, start_date, end_date = parse_season(args.season)
+    term = args.term or build_default_term(args.season, args.subtype)
+    _, start_date, end_date = parse_season(args.season)
 
     Entrez.email = args.email
     Entrez.api_key = os.environ.get("NCBI_API_KEY")
 
     search = Entrez.esearch(db="nuccore", term=term, usehistory="y", retmax=0)
     result = Entrez.read(search)
-    count = min(int(result.get("Count", 0)), args.retmax)
+    count = int(result.get("Count", 0))
+    if args.retmax is not None:
+        if args.retmax < 1:
+            raise ValueError("--retmax must be positive when provided")
+        count = min(count, args.retmax)
     print(f"{count} candidate records")
 
-    fasta_path = args.output_dir / f"{args.season}.faa"
-    meta_path = args.meta_output or (args.output_dir / f"{args.season}_meta.csv")
+    prefix = f"{args.season}_{subtype_slug(args.subtype)}"
+    fasta_path = args.output_dir / f"{prefix}.faa"
+    meta_path = args.meta_output or (args.output_dir / f"{prefix}_meta.csv")
 
     kept = 0
     with fasta_path.open("w", encoding="utf-8") as fasta_handle, meta_path.open("w", newline="", encoding="utf-8") as meta_handle:
         writer = csv.writer(meta_handle)
-        writer.writerow(["id", "strain", "season", "passage", "country", "collection_date"])
+        writer.writerow(METADATA_COLUMNS)
 
         webenv = result.get("WebEnv", "")
         query_key = result.get("QueryKey", "")
@@ -99,11 +246,11 @@ def main() -> int:
                 if cds is None or "translation" not in cds.qualifiers:
                     continue
 
-                host = (source.get("host", [""])[0] or "").strip()
+                host = qualifier_value(source, "host", default="")
                 if host and not is_human_host(host):
                     continue
 
-                collection_date = source.get("collection_date", [""])[0]
+                collection_date = qualifier_value(source, "collection_date", default="")
                 d = pd.to_datetime(collection_date, errors="coerce")
                 if pd.isna(d) or len(collection_date) <= 4 or not (start_date <= d <= end_date):
                     continue
@@ -112,16 +259,49 @@ def main() -> int:
                 if len(protein) < 550:
                     continue
 
-                strain = source.get("strain", [""])[0] or rec.annotations.get("source", "") or "unknown"
-                serotype = source.get("serotype", [""])[0] or ""
-                if "H1N1" not in serotype and "H1N1" not in rec.description and "H1N1" not in strain:
+                strain = qualifier_value(source, "strain")
+                subtype_text = " ".join(
+                    [rec.description, strain]
+                    + [str(value) for value in source.get("serotype", [])]
+                )
+                if not matches_subtype(args.subtype, subtype_text):
                     continue
-
-                passage = source.get("lab_host", [""])[0] or source.get("note", ["unknown"])[0] or "unknown"
-                country = source.get("geo_loc_name", ["unknown"])[0] or "unknown"
+                passage = passage_history(source)
+                passage_evidence = " | ".join(
+                    str(value)
+                    for key in ("lab_host", "passage", "passage_history", "isolation_source")
+                    for value in source.get(key, [])
+                ) or "unknown"
+                passage_type = classify_passage(passage_evidence)
+                country = qualifier_value(source, "geo_loc_name")
+                isolate_identifier = qualifier_value(
+                    source,
+                    "isolate",
+                    default=qualifier_value(source, "strain"),
+                )
+                lineage = infer_lineage(source, args.lineage)
+                metadata = {
+                    "id": rec.id,
+                    "accession": rec.id,
+                    "isolate_identifier": isolate_identifier,
+                    "strain": strain,
+                    "subtype": args.subtype,
+                    "lineage": lineage,
+                    "collection_date": collection_date,
+                    "season": args.season,
+                    "host": host or "unknown",
+                    "passage_type": passage_type,
+                    "passage_history": passage,
+                    "passage_number": extract_passage_number(passage),
+                    "vaccine_seed_status": vaccine_seed_status(source),
+                    "source": "NCBI GenBank",
+                    "publication": publication_title(rec),
+                    "passage": passage,
+                    "country": country,
+                }
 
                 fasta_handle.write(f">{rec.id}\n{protein}\n")
-                writer.writerow([rec.id, strain, args.season, passage, country, collection_date])
+                writer.writerow([metadata[column] for column in METADATA_COLUMNS])
                 kept += 1
 
     print(f"kept {kept}")

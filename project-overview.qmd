@@ -8,8 +8,8 @@ This project tracks influenza HA sequence drift across seasons and maps the resu
 
 The workflow starts from a validated reference HA sequence and then:
 
-1. fetches seasonal human H1N1 HA records from GenBank,
-2. filters and subsamples the records by season and sequence quality,
+1. fetches seasonal human HA records from GenBank for one requested subtype,
+2. filters by sequence quality and writes the complete eligible set separately from a reproducible subtype/season/passage-stratified sample,
 3. aligns the selected sequences to the reference,
 4. computes reference-anchored variability and season-specific drift,
 5. aligns the reference against modeled CA-bearing residues in the selected PDB chain and records actual PDB residue IDs,
@@ -19,8 +19,8 @@ The workflow starts from a validated reference HA sequence and then:
 The analysis is organized around a few key outputs:
 
 - `data/ref/` for the reference HA sequence
-- `data/raw/` for per-season fetched FASTA and metadata outputs
-- `data/selected/` for filtered, deduplicated, and subsampled sequence sets
+- `data/raw/` for per-season fetched FASTA and metadata outputs, retained as inputs to later stages
+- `data/selected/` for complete eligible FASTA/metadata and stratified sample FASTA/metadata
 - `results/` for alignment, variability tables, numbering maps, and PyMOL output
 - `scripts/` for each analysis stage
 
@@ -29,13 +29,23 @@ The main interpretation tables are `results/drift_detail.csv` and
 fractions, and denominators; the latter also reports PDB residue IDs and marks
 positions absent from the structure. `results/structure_validation.txt` lists
 the mapping coverage and unmodeled drift positions.
+`results/variation_by_subtype_season.csv` summarizes amino-acid frequencies,
+and `results/passage_association.csv` compares observed egg-passaged variants
+with clinical and cell-passaged records by site. Unknown passage histories are
+excluded from these comparisons. The comparisons are descriptive and do not
+adjust for shared ancestry or the deliberately stratified sampling design.
+`results/phylogeny.nwk` is a neighbor-joining tree computed from pairwise
+unambiguous amino-acid p-distances; it provides exploratory phylogenetic
+context, not a model-selected, supported evolutionary inference.
 
 ## Current workflow parameters
 
 The pipeline is configured in [main.nf](main.nf) with:
 
 - ten seasonal windows: `2016_17` through `2025_26`
+- a single subtype per run (`H1N1` by default; `H3N2` and `B/Victoria` are accepted by the fetch step)
 - a strict HA length threshold of `566` aa
+- a maximum of ten sequences per subtype/season/passage-type stratum
 - a configured signal-peptide offset of `17` residues for mature indexing (a convention, not a cleavage-site validation)
 - a `7KNA` PDB target for the reference-to-structure numbering step
 - a reference sequence stored at `data/ref/ref_A_Missouri_11_2025.faa`
@@ -61,6 +71,22 @@ Run the pipeline:
 nextflow run main.nf -resume
 ```
 
+A different subtype can be fetched with `--subtype H3N2` or
+`--subtype B/Victoria`. Provide a subtype-matched `--reference` for any
+non-default subtype; the workflow stops rather than aligning it to the H1N1
+reference. Each subtype should be run separately so sequence comparisons do
+not mix subtypes. NCBI retrieval is uncapped by default; use `--retmax` only
+for an explicitly limited test run.
+Structural mapping remains enabled for the default H1N1 workflow. It can be
+skipped for sequence-only analyses with `--run_structure false`; other subtypes
+also require a matching reference, and require a matching `--pdb_id` if
+structural mapping is enabled.
+
+A passage category is assigned only when the GenBank passage/isolation
+qualifiers explicitly describe clinical material, egg passage, or cell
+culture. Conflicting egg and cell evidence and absent evidence remain
+`unknown`; the unmodified qualifier text is kept as `passage_history`.
+
 A clean rerun, which is the safest option after changing fetch logic, filters, or the reference sequence, is:
 
 ```bash
@@ -73,7 +99,8 @@ This clears the Nextflow cache and the generated data products so the workflow s
 ## Important notes
 
 - Generated data such as `data/raw/`, `data/selected/`, `.quarto/`, `_site/`, and `.nextflow/` are ignored in Git.
-- The project uses per-season fetch outputs rather than a single global metadata file, which avoids stale record accumulation and makes each season traceable.
+- The project uses per-season, per-subtype fetch outputs rather than a single global metadata file, which avoids stale record accumulation and makes each dataset traceable.
+- `data/selected/eligible_sequences.faa` and `eligible_meta.csv` preserve every sequence passing the length/ambiguity filter; the smaller `selected_*.faa` files are independently sampled within subtype, season, and passage-type strata.
 - The reference-to-PDB mapping is checked against the selected chain's modeled sequence and actual residue IDs. Positions not present in the model remain marked as unmodeled rather than being assigned a guessed PDB number.
 - The reference sequence is intentionally full-length HA and is validated before alignment.
 - The configured 17-residue signal-peptide offset is a numbering convention and is not independently validated by the structural mapping. The pipeline does not assign antigenic sites or establish antigenic effect.
