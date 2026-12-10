@@ -31,9 +31,16 @@ positions absent from the structure. `results/structure_validation.txt` lists
 the mapping coverage and unmodeled drift positions.
 `results/variation_by_subtype_season.csv` summarizes amino-acid frequencies,
 and `results/passage_association.csv` compares observed egg-passaged variants
-with clinical and cell-passaged records by site. Unknown passage histories are
-excluded from these comparisons. The comparisons are descriptive and do not
-adjust for shared ancestry or the deliberately stratified sampling design.
+with original, clinical, and cell-passaged records by site. Explicit `Original`
+and `OR` passage values are categorized as original; `E1`-`E4`, `Ex`, `AM`,
+and `AL` as egg-passaged; and `C1`, `C2`, `MDCK*`, and `SIAT*` as
+cell-passaged. `S1`, `S2`, and other single-digit `S#` codes are also
+cell-passaged in MDCK-SIAT cells, following DuPai et al. (2019,
+[Table 2](https://doi.org/10.1093/ve/vez016)); `C#` indicates cell passage
+without a specified cell line. `RX`, `QMC1C1`, conflicting evidence, and
+unrecognized values remain unknown. Unknown passage histories are excluded
+from these comparisons. The comparisons are descriptive and do not adjust for
+shared ancestry or the deliberately stratified sampling design.
 `results/phylogeny.nwk` is a neighbor-joining tree computed from pairwise
 unambiguous amino-acid p-distances; it provides exploratory phylogenetic
 context, not a model-selected, supported evolutionary inference.
@@ -82,10 +89,15 @@ skipped for sequence-only analyses with `--run_structure false`; other subtypes
 also require a matching reference, and require a matching `--pdb_id` if
 structural mapping is enabled.
 
-A passage category is assigned only when the GenBank passage/isolation
-qualifiers explicitly describe clinical material, egg passage, or cell
-culture. Conflicting egg and cell evidence and absent evidence remain
+A passage category is assigned from explicit passage codes or source
+qualifiers. Clear clinical specimen descriptions without a passage code are
+classified as clinical; descriptions such as `patient isolate` alone remain
+unknown. Explicit original-sample text is kept separate from clinical
+specimen type. Conflicting passage evidence and unrecognized codes remain
 `unknown`; the unmodified qualifier text is kept as `passage_history`.
+Lineage is populated only from an explicit `lineage` qualifier or a labeled
+`lineage:` value in source annotations; strain names and geographic locations
+are not used to infer it. Unreported lineage remains `unknown`.
 
 A clean rerun, which is the safest option after changing fetch logic, filters, or the reference sequence, is:
 

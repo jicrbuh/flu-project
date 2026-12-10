@@ -2,74 +2,73 @@
 title: "Results"
 ---
 
-These views map the current 2024–25 sequence-drift results onto the 7KNA HA
-structure. Yellow spheres mark the 23 non-zero drift positions with modeled
-coordinates in chain A. Labels show mature HA positions; the structure mapping
-translates them to PDB residue numbers. Chains A, B, and C are colored red,
-green, and blue.
+## Current analysis: H1N1 HA sequence variation
 
-::: {layout-ncol=2}
+This snapshot summarizes the NCBI GenBank analysis completed on 9 December
+2026. It covers human H1N1 HA sequences from seasons 2016–17 through 2025–26.
+H3N2 and influenza B/Victoria are not included in this run.
 
-![First view of the 2024–25 drift positions on 7KNA.](figures/2024_25_selected_residues_angle1.png){fig-alt="HA trimer with chains A, B, and C colored red, green, and blue; mapped 2024–25 drift positions on chain A are yellow and labeled by mature position." fig-cap="View 1"}
+The fetch and eligibility stages retained 19,808 sequences meeting the
+workflow's sequence filters. The analysis uses a reproducible sample of 323
+sequences, stratified by season and passage category, with up to 10 sequences
+per stratum. All 15 eligible egg-passaged sequences are included.
 
-![Second view of the 2024–25 drift positions on 7KNA.](figures/2024_25_selected_residues_angle2.png){fig-alt="Rotated view of the HA trimer with mapped 2024–25 drift positions highlighted in yellow." fig-cap="View 2"}
+| Passage category | Eligible sequences | Analyzed sequences |
+| --- | ---: | ---: |
+| Original | 10,488 | 89 |
+| Clinical | 748 | 72 |
+| Egg-passaged | 15 | 15 |
+| Cell-passaged | 1,557 | 75 |
+| Unknown | 7,000 | 72 |
+| **Total** | **19,808** | **323** |
 
-![Third view of the 2024–25 drift positions on 7KNA.](figures/2024_25_selected_residues_angle3.png){fig-alt="Rotated view of the HA trimer with mapped 2024–25 drift positions highlighted in yellow." fig-cap="View 3"}
+`Unknown` is a conservative annotation, not a claim that the virus was
+unpassaged. Of the 7,000 records in that category, 4,576 say only `patient
+isolate`, 1,280 literally have `unknown` passage history, 793 say only
+`clinical`, and 156 say only `swab`. Those descriptions do not establish
+whether the virus was cultured before sequencing.
 
-![Fourth view of the 2024–25 drift positions on 7KNA.](figures/2024_25_selected_residues_angle4.png){fig-alt="Rotated view of the HA trimer with mapped 2024–25 drift positions highlighted in yellow." fig-cap="View 4"}
+## Preliminary passage-associated differences
 
-:::
+The egg-passaged sequences occur in only three seasons: six in 2017–18, eight
+in 2018–19, and one in 2021–22. The current descriptive comparison reports two
+candidate differences:
 
-The three above-threshold positions that are not modeled in chain A are omitted
-from the views. 7KNA is a related H1 structural scaffold, not the Missouri
-reference structure, so these images show mapped sequence positions in a
-related structure and do not establish antigenic effects or epitope locations.
+- In 2018–19, mature HA **E235D** occurs in 5/8 egg-passaged sequences, versus
+  1/10 original, 0/10 clinical, and 0/10 cell-passaged sequences.
+- In 2017–18, mature HA **Q223R** occurs in 3/6 egg-passaged sequences, versus
+  0/10 in each comparison group.
 
-## Are the alpha-helical regions more conserved?
+These are frequency differences in a small, stratified sample—not evidence
+that egg passage caused the substitutions. The 2021–22 comparison has only one
+egg-passaged sequence. Shared ancestry has not been accounted for, and no
+antigenic or vaccine-response measurements are analyzed here.
 
-Yes, that is a common pattern reported for influenza HA, especially for the
-stalk compared with the globular head. The HA head is relatively variable and
-accounts for much antigenic drift, while the stalk contains the fusion
-machinery and is comparatively conserved. Sequence analysis of H3 HA by
-[Mallajosyula et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4481277/)
-found greater conservation in the stem than the head. The review by
-[Nachbagauer and Krammer (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5389886/)
-discusses head variability, stalk conservation, and the stalk's role in fusion.
-Functional constraints on fusion provide a plausible reason, although this is
-not absolute: some head sites are constrained, and the stalk can also vary.
+## Phylogenetic and structural context
 
-A more detailed comparison splits the 483 modeled chain-A positions by HA
-subunit and secondary structure. HA1 is mature positions 1–327 and HA2 begins
-at 328. These are cleavage-defined subunits, not exact head/stalk boundaries:
-HA1 is mostly head, while HA2 is mostly stalk. Each cell gives the share of
-positions with a non-reference amino acid in at least one selected sequence;
-`n` is the actual sample size. Helix labels come from the PDB annotations.
+The neighbor-joining tree uses pairwise amino-acid p-distances from the 323
+selected sequences. It is exploratory and has no bootstrap support or
+ancestral-state analysis. Lineage is unknown for 322 of the 323 selected
+sequences; one explicit source label, `swl`, is retained as recorded. This
+dataset therefore does not yet support clade-stratified conclusions.
 
-| Season | n | HA1 alpha helix (32) | HA1 other (290) | HA2 alpha helix (97) | HA2 other (64) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2016–17 | 6 | 3/32 (9.4%) | 24/290 (8.3%) | 4/97 (4.1%) | 2/64 (3.1%) |
-| 2017–18 | 10 | 3/32 (9.4%) | 28/290 (9.7%) | 5/97 (5.2%) | 2/64 (3.1%) |
-| 2018–19 | 10 | 6/32 (18.8%) | 25/290 (8.6%) | 5/97 (5.2%) | 3/64 (4.7%) |
-| 2019–20 | 10 | 6/32 (18.8%) | 22/290 (7.6%) | 6/97 (6.2%) | 2/64 (3.1%) |
-| 2020–21 | 2 | 2/32 (6.2%) | 16/290 (5.5%) | 3/97 (3.1%) | 2/64 (3.1%) |
-| 2021–22 | 10 | 2/32 (6.2%) | 20/290 (6.9%) | 4/97 (4.1%) | 3/64 (4.7%) |
-| 2022–23 | 10 | 0/32 (0.0%) | 18/290 (6.2%) | 5/97 (5.2%) | 3/64 (4.7%) |
-| 2023–24 | 10 | 0/32 (0.0%) | 14/290 (4.8%) | 6/97 (6.2%) | 2/64 (3.1%) |
-| 2024–25 | 10 | 2/32 (6.2%) | 17/290 (5.9%) | 2/97 (2.1%) | 2/64 (3.1%) |
-| 2025–26 | 10 | 0/32 (0.0%) | 16/290 (5.5%) | 1/97 (1.0%) | 0/64 (0.0%) |
+The optional structural mapping uses H1 structure 7KNA as a related scaffold.
+The chain mapping reports 94.2% sequence identity and 85.3% reference coverage;
+12 drift positions are absent from the model, and the structural report notes
+27 reference/PDB amino-acid mismatches. Structural positions do not establish
+antigenic sites or effects.
 
-This breakdown does not support a simple claim that all alpha helices are more
-conserved: HA1 helices were notably variable in 2018–19 and 2019–20, and HA2
-helices are not consistently less variable than other HA2 positions. This is
-descriptive evidence from a selected sample, not a statistical test. Only six
-qualifying sequences were available for 2016–17 and two for 2020–21. The
-protomer figure's colors identify the first season a site differs from the
-Missouri reference in these samples; they do not represent mutation timing,
-conservation scores, or fitness effects.
+## Files and reproducibility
 
-Regenerate the images locally from the current workflow outputs with:
+- [Passage-association table](results/passage_association.csv)
+- [Variation by subtype and season](results/variation_by_subtype_season.csv)
+- [Seasonal drift detail](results/drift_detail.csv)
+- [Neighbor-joining tree](results/phylogeny.nwk) and
+  [tree metadata](results/phylogeny_metadata.csv)
+- [Selected metadata](data/selected/selected_meta.csv)
+- [Pipeline validation summary](results/validation_summary.txt) and
+  [structural validation report](results/structure_validation.txt)
 
-```bash
-python3 scripts/07_make_pymol_figures.py --season 2024_25
-pymol figures/2024_25_structure_views.pml
-```
+The sequence and passage results are exploratory. In particular, the small
+number of egg-passaged records, incomplete passage and lineage annotations,
+and absence of independent antigenic measurements limit the conclusions.

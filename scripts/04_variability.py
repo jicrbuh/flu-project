@@ -60,14 +60,16 @@ def build_passage_associations(df: pd.DataFrame) -> pd.DataFrame:
         "comparison_alt_fraction",
         "fraction_difference",
     ]
-    known_passages = df[df["passage_type"].isin(["egg_passaged", "clinical", "cell_passaged"])]
+    known_passages = df[
+        df["passage_type"].isin(["egg_passaged", "original", "clinical", "cell_passaged"])
+    ]
     rows = []
     group_columns = ["subtype", "lineage", "season", "mature", "ref_aa"]
     for group_key, site in known_passages.groupby(group_columns, sort=True):
         egg = site[site["passage_type"] == "egg_passaged"]
         if egg.empty:
             continue
-        for comparison_group in ("clinical", "cell_passaged"):
+        for comparison_group in ("original", "clinical", "cell_passaged"):
             comparison = site[site["passage_type"] == comparison_group]
             if comparison.empty:
                 continue

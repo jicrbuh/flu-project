@@ -15,10 +15,51 @@ class PassageMetadataTests(unittest.TestCase):
     def test_passage_classification_requires_explicit_history(self):
         self.assertEqual(fetch.classify_passage("unknown"), "unknown")
         self.assertEqual(fetch.classify_passage("nasopharyngeal swab"), "clinical")
+        self.assertEqual(fetch.classify_passage("patient isolate"), "unknown")
         self.assertEqual(fetch.classify_passage("passaged in embryonated eggs"), "egg_passaged")
         self.assertEqual(fetch.classify_passage("MDCK cell culture"), "cell_passaged")
         self.assertEqual(
             fetch.classify_passage("egg passage followed by MDCK cell culture"),
+            "unknown",
+        )
+
+    def test_passage_code_mapping_uses_explicit_codes_and_preserves_ambiguity(self):
+        for code in ("E1", "E2", "E3", "E4", "Ex", "AM", "AL"):
+            with self.subTest(code=code):
+                self.assertEqual(
+                    fetch.classify_passage(f"passage details:{code} (2018-01-11)"),
+                    "egg_passaged",
+                )
+        for code in ("C1", "C2"):
+            with self.subTest(code=code):
+                self.assertEqual(
+                    fetch.classify_passage(f"passage details: {code} (2017-01-09)"),
+                    "cell_passaged",
+                )
+        for code in ("MDCK2", "SIAT1"):
+            with self.subTest(code=code):
+                self.assertEqual(fetch.classify_passage(f"passage: {code}"), "cell_passaged")
+        for code in ("Original", "OR"):
+            with self.subTest(code=code):
+                self.assertEqual(fetch.classify_passage(f"passage details: {code}"), "original")
+        for code in ("S1", "S2"):
+            with self.subTest(code=code):
+                history = f"passage details: {code} (2021-03-17)"
+                self.assertEqual(fetch.classify_passage(history), "cell_passaged")
+                self.assertEqual(fetch.extract_passage_number(history), code[1:])
+        for code in ("RX", "QMC1C1"):
+            with self.subTest(code=code):
+                self.assertEqual(fetch.classify_passage(f"passage details: {code}"), "unknown")
+        self.assertEqual(
+            fetch.classify_passage(
+                "clinical sample | passage: Original; GISAID Isolate: EPI_ISL_12345"
+            ),
+            "original",
+        )
+        self.assertEqual(
+            fetch.classify_passage(
+                "passage: E2 | derived directly from the original sample material"
+            ),
             "unknown",
         )
 
@@ -27,6 +68,26 @@ class PassageMetadataTests(unittest.TestCase):
         self.assertEqual(fetch.extract_passage_number("MDCK cells"), "unknown")
         self.assertEqual(fetch.vaccine_seed_status({"note": ["vaccine seed virus"]}), "yes")
         self.assertEqual(fetch.vaccine_seed_status({}), "unknown")
+
+    def test_lineage_requires_an_explicit_lineage_annotation(self):
+        self.assertEqual(
+            fetch.infer_lineage(
+                {"strain": ["A/Victoria/4897/2022"], "note": ["Direct Submission"]},
+                "unknown",
+            ),
+            "unknown",
+        )
+        self.assertEqual(
+            fetch.infer_lineage(
+                {"isolation_source": ["nasal swab | lineage: swl"]},
+                "unknown",
+            ),
+            "swl",
+        )
+        self.assertEqual(
+            fetch.infer_lineage({"lineage": ["Victoria"]}, "unknown"),
+            "Victoria",
+        )
 
     def test_subtype_query_is_selected_explicitly(self):
         h3_query = fetch.build_default_term("2024_25", "H3N2")

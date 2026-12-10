@@ -57,14 +57,31 @@ PASSAGE_HISTORY_KEYS = (
 )
 
 CLINICAL_PATTERN = re.compile(
-    r"\b(?:clinical specimen|patient specimen|nasopharyngeal swab|"
-    r"nasal swab|throat swab|oropharyngeal swab|respiratory specimen)\b",
+    r"\b(?:clinical sample|clinical specimen|patient specimen|"
+    r"nasopharyngeal swab|nasal swab|throat swab|oropharyngeal swab|"
+    r"respiratory specimen)\b",
     re.IGNORECASE,
 )
 EGG_PATTERN = re.compile(r"\b(?:eggs?|embryonated egg)\b", re.IGNORECASE)
+EGG_PASSAGE_CODE = re.compile(r"^(?:E\d+|EX|AM|AL)$", re.IGNORECASE)
 CELL_PATTERN = re.compile(
     r"\b(?:cell culture|cells?|MDCK|SIAT|Vero|LLC[- ]MK2|"
     r"primary kidney|tissue culture)\b",
+    re.IGNORECASE,
+)
+CELL_LINE_PASSAGE_PATTERN = re.compile(r"\b(?:MDCK|SIAT)\s*\d+\b", re.IGNORECASE)
+CELL_PASSAGE_CODE = re.compile(r"^C\d+$", re.IGNORECASE)
+SIAT_PASSAGE_CODE = re.compile(r"^S[1-9]$", re.IGNORECASE)
+PASSAGE_VALUE_PATTERN = re.compile(
+    r"\bpassage(?:\s+details|\s+history)?\s*:\s*([^|;]+)",
+    re.IGNORECASE,
+)
+LINEAGE_VALUE_PATTERN = re.compile(
+    r"\blineage\s*(?:::|:|=)\s*([^|;,]+)",
+    re.IGNORECASE,
+)
+ORIGINAL_SAMPLE_PATTERN = re.compile(
+    r"\bderived directly from the original sample material\b",
     re.IGNORECASE,
 )
 
@@ -127,14 +144,37 @@ def passage_history(qualifiers: dict[str, list[str]]) -> str:
 def classify_passage(history: str) -> str:
     if history == "unknown":
         return "unknown"
-    has_egg = EGG_PATTERN.search(history) is not None
-    has_cell = CELL_PATTERN.search(history) is not None
-    if has_egg and has_cell:
+    passage_values = [
+        match.group(1).strip()
+        for match in PASSAGE_VALUE_PATTERN.finditer(history)
+    ]
+    passage_codes = []
+    for value in passage_values:
+        code_match = re.match(r"[A-Za-z][A-Za-z0-9]*", value)
+        if code_match:
+            passage_codes.append(code_match.group(0))
+    has_egg = (
+        EGG_PATTERN.search(history) is not None
+        or any(EGG_PASSAGE_CODE.fullmatch(code) for code in passage_codes)
+    )
+    has_cell = (
+        CELL_PATTERN.search(history) is not None
+        or CELL_LINE_PASSAGE_PATTERN.search(history) is not None
+        or any(CELL_PASSAGE_CODE.fullmatch(code) for code in passage_codes)
+        or any(SIAT_PASSAGE_CODE.fullmatch(code) for code in passage_codes)
+    )
+    has_original = (
+        any(value.strip().lower() in {"original", "or"} for value in passage_values)
+        or ORIGINAL_SAMPLE_PATTERN.search(history) is not None
+    )
+    if sum((has_egg, has_cell, has_original)) > 1:
         return "unknown"
     if has_egg:
         return "egg_passaged"
     if has_cell:
         return "cell_passaged"
+    if has_original:
+        return "original"
     if CLINICAL_PATTERN.search(history):
         return "clinical"
     return "unknown"
@@ -143,25 +183,21 @@ def classify_passage(history: str) -> str:
 def extract_passage_number(history: str) -> str:
     match = re.search(r"\bpassage(?: number)?\s*[-:#]?\s*(\d+)\b", history, re.IGNORECASE)
     if match is None:
-        match = re.search(r"\b(?:E|P|C)\s*[-:#]?\s*(\d+)\b", history, re.IGNORECASE)
+        match = re.search(r"\b(?:E|P|C|S)\s*[-:#]?\s*(\d+)\b", history, re.IGNORECASE)
     return match.group(1) if match else "unknown"
 
 
 def infer_lineage(qualifiers: dict[str, list[str]], fallback: str) -> str:
     explicit = qualifier_value(qualifiers, "lineage", default="")
-    if explicit:
+    if explicit and explicit.lower() not in {"unknown", "none", "n/a", "na"}:
         return explicit
-    text = " ".join(
-        str(value)
-        for key in ("strain", "serotype", "note")
-        for value in qualifiers.get(key, [])
-    )
-    if re.search(r"\bVictoria\b", text, re.IGNORECASE):
-        return "Victoria"
-    if re.search(r"\bYamagata\b", text, re.IGNORECASE):
-        return "Yamagata"
-    if re.search(r"\bpdm(?:09)?\b", text, re.IGNORECASE):
-        return "A(H1N1)pdm09"
+    for values in qualifiers.values():
+        for value in values:
+            match = LINEAGE_VALUE_PATTERN.search(str(value))
+            if match:
+                lineage = match.group(1).strip().rstrip(" .")
+                if lineage.lower() not in {"unknown", "none", "n/a", "na"}:
+                    return lineage
     return fallback
 
 
@@ -267,12 +303,7 @@ def main() -> int:
                 if not matches_subtype(args.subtype, subtype_text):
                     continue
                 passage = passage_history(source)
-                passage_evidence = " | ".join(
-                    str(value)
-                    for key in ("lab_host", "passage", "passage_history", "isolation_source")
-                    for value in source.get(key, [])
-                ) or "unknown"
-                passage_type = classify_passage(passage_evidence)
+                passage_type = classify_passage(passage)
                 country = qualifier_value(source, "geo_loc_name")
                 isolate_identifier = qualifier_value(
                     source,

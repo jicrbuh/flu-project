@@ -19,6 +19,7 @@ class PassageAssociationTests(unittest.TestCase):
         passage_records = [
             ("egg-1", "V", "egg_passaged"),
             ("egg-2", "V", "egg_passaged"),
+            ("original-1", "A", "original"),
             ("clinical-1", "A", "clinical"),
             ("clinical-2", "A", "clinical"),
             ("cell-1", "V", "cell_passaged"),
@@ -41,11 +42,13 @@ class PassageAssociationTests(unittest.TestCase):
 
         result = variability.build_passage_associations(pd.DataFrame(rows))
         clinical = result[result["comparison_group"] == "clinical"].iloc[0]
+        original = result[result["comparison_group"] == "original"].iloc[0]
         cell = result[result["comparison_group"] == "cell_passaged"].iloc[0]
         self.assertEqual(clinical["alt_aa"], "V")
         self.assertEqual(clinical["egg_sequences"], 2)
         self.assertEqual(clinical["egg_alt_fraction"], 1.0)
         self.assertEqual(clinical["comparison_alt_fraction"], 0.0)
+        self.assertEqual(original["comparison_alt_fraction"], 0.0)
         self.assertEqual(cell["comparison_alt_fraction"], 0.5)
         self.assertEqual(cell["fraction_difference"], 0.5)
 

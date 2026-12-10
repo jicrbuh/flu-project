@@ -1,0 +1,324 @@
+id,subtype,lineage,season,passage_type,passage_history
+CY213386.1,H1N1,unknown,2016_17,original,passage details: Original
+CY215194.1,H1N1,unknown,2016_17,original,passage details: Original
+CY218134.1,H1N1,unknown,2016_17,original,passage details: Original
+CY220775.1,H1N1,unknown,2016_17,cell_passaged,passage details: C1 (2017-01-09)
+CY226599.1,H1N1,unknown,2016_17,original,passage details: Original
+CY226631.1,H1N1,unknown,2016_17,original,passage details: Original
+CY232260.1,H1N1,unknown,2016_17,original,passage details: Original
+CY233243.1,H1N1,unknown,2016_17,original,passage details: Original
+KY250319.1,H1N1,unknown,2016_17,unknown,unknown
+KY289669.1,H1N1,unknown,2016_17,original,passage details: OR
+KY289672.1,H1N1,unknown,2016_17,original,passage details: OR
+KY289717.1,H1N1,unknown,2016_17,original,passage details: OR
+KY289736.1,H1N1,unknown,2016_17,cell_passaged,passage details: C1 (11/02/2016)
+KY289757.1,H1N1,unknown,2016_17,cell_passaged,passage details: C1 (11/03/2016)
+KY289771.1,H1N1,unknown,2016_17,cell_passaged,passage details: C1 (11/03/2016)
+KY289778.1,H1N1,unknown,2016_17,cell_passaged,passage details: C1 (11/03/2016)
+KY872761.1,H1N1,swl,2016_17,clinical,nasal swab | lineage: swl
+KY950100.1,H1N1,unknown,2016_17,unknown,unknown
+LC376820.1,H1N1,unknown,2017_18,unknown,A(H1N1)pdm09
+MG978611.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-11-20)
+MG978675.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-12-11)
+MG978739.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-11-20)
+MG978747.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-12-11)
+MG978755.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-12-11)
+MH083194.1,H1N1,unknown,2017_18,original,passage details:Original
+MH083262.1,H1N1,unknown,2017_18,original,passage details:Original
+MH083344.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-12-21)
+MH083432.1,H1N1,unknown,2017_18,egg_passaged,passage details:E2 (2018-01-11)
+MH083888.1,H1N1,unknown,2017_18,egg_passaged,passage details:E2 (2018-01-11)
+MH083920.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-12-26)
+MH083925.1,H1N1,unknown,2017_18,original,passage details:Original
+MH084120.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2017-12-25)
+MH183489.1,H1N1,unknown,2017_18,original,passage details:Original
+MH183557.1,H1N1,unknown,2017_18,original,passage details:Original
+MH246205.1,H1N1,unknown,2017_18,original,passage details:Original
+MH305999.1,H1N1,unknown,2017_18,egg_passaged,passage details:E2 (2018-03-09)
+MH356639.1,H1N1,unknown,2017_18,clinical,nasal swab
+MH356640.1,H1N1,unknown,2017_18,clinical,nasal swab
+MH360121.1,H1N1,unknown,2017_18,cell_passaged,passage details:C1 (2018-03-01)
+MH443420.1,H1N1,unknown,2017_18,cell_passaged,passage details:C2 (2018-02-19)
+MH446524.1,H1N1,unknown,2017_18,original,passage details:Original
+MH540519.1,H1N1,unknown,2017_18,original,passage details:Original
+MH600113.1,H1N1,unknown,2017_18,original,passage details:Original
+MH600530.1,H1N1,unknown,2017_18,egg_passaged,passage details:E2 (2018-05-14)
+MH636830.1,H1N1,unknown,2017_18,clinical,nasal swab
+MH636833.1,H1N1,unknown,2017_18,clinical,nasal swab
+MH637435.1,H1N1,unknown,2017_18,unknown,unknown
+MH637478.1,H1N1,unknown,2017_18,unknown,unknown
+MH637529.1,H1N1,unknown,2017_18,unknown,unknown
+MH637686.1,H1N1,unknown,2017_18,unknown,unknown
+MH637702.1,H1N1,unknown,2017_18,unknown,unknown
+MH637753.1,H1N1,unknown,2017_18,unknown,unknown
+MH637776.1,H1N1,unknown,2017_18,unknown,unknown
+MH637784.1,H1N1,unknown,2017_18,unknown,unknown
+MH701180.1,H1N1,unknown,2017_18,clinical,nasopharyngeal swab
+MH701204.1,H1N1,unknown,2017_18,clinical,nasopharyngeal swab
+MH701436.1,H1N1,unknown,2017_18,clinical,nasopharyngeal swab
+MH701460.1,H1N1,unknown,2017_18,clinical,nasopharyngeal swab
+MH701500.1,H1N1,unknown,2017_18,unknown,unknown
+MH701620.1,H1N1,unknown,2017_18,clinical,nasal swab
+MH701764.1,H1N1,unknown,2017_18,clinical,nasal swab
+MH791477.1,H1N1,unknown,2017_18,egg_passaged,passage details:E3 (2018-07-12)
+MH845655.1,H1N1,unknown,2017_18,egg_passaged,passage details:E4 (2018-07-23)
+MH894730.1,H1N1,unknown,2017_18,original,passage details:Original
+MK292595.1,H1N1,unknown,2018_19,original,passage details:Original
+MK364040.1,H1N1,unknown,2018_19,cell_passaged,passage details:C1 (2018-10-25)
+MK364055.1,H1N1,unknown,2018_19,cell_passaged,passage details:C1 (2018-10-29)
+MK364087.1,H1N1,unknown,2018_19,cell_passaged,passage details:C1 (2018-10-22)
+MK364095.1,H1N1,unknown,2018_19,cell_passaged,passage details:C1 (2018-11-01)
+MK364312.1,H1N1,unknown,2018_19,original,passage details:Original
+MK495309.1,H1N1,unknown,2018_19,cell_passaged,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_249_2018, deposition date: Dec-2018. | nasal swab | propagated in MDCK cells, first infection"
+MK495325.1,H1N1,unknown,2018_19,cell_passaged,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_3_2019, deposition date: Jan-2019. | nasal swab | propagated in MDCK cells, first passage"
+MK556889.1,H1N1,unknown,2018_19,egg_passaged,passage details:E2 (2018-12-20)
+MK556917.1,H1N1,unknown,2018_19,cell_passaged,passage details:C1 (2018-11-15)
+MK556998.1,H1N1,unknown,2018_19,original,passage details:Original
+MK557497.1,H1N1,unknown,2018_19,egg_passaged,passage details:E2 (2018-12-20)
+MK557761.1,H1N1,unknown,2018_19,cell_passaged,passage details:C1 (2018-12-06)
+MK626469.1,H1N1,unknown,2018_19,original,passage details:Original
+MK630390.1,H1N1,unknown,2018_19,cell_passaged,passage details:C2 (2019-01-29)
+MK633057.1,H1N1,unknown,2018_19,unknown,Combination Nasal/Throat
+MK633129.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK633137.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK633161.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK633241.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK633321.1,H1N1,unknown,2018_19,unknown,nasal
+MK633361.1,H1N1,unknown,2018_19,unknown,nasal
+MK633425.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK633473.1,H1N1,unknown,2018_19,unknown,Combination Nasal/Throat
+MK633505.1,H1N1,unknown,2018_19,unknown,other
+MK633569.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK633849.1,H1N1,unknown,2018_19,unknown,nasal
+MK676388.1,H1N1,unknown,2018_19,original,passage details:Original
+MK676620.1,H1N1,unknown,2018_19,original,passage details:Original
+MK715946.1,H1N1,unknown,2018_19,original,passage details:Original
+MK855749.1,H1N1,unknown,2018_19,original,passage details:Original
+MK855788.1,H1N1,unknown,2018_19,original,passage details:Original
+MK898670.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK898689.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK898696.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK899090.1,H1N1,unknown,2018_19,clinical,nasopharyngeal swab
+MK899122.1,H1N1,unknown,2018_19,unknown,nasal
+MK899130.1,H1N1,unknown,2018_19,unknown,nasal
+MK899410.1,H1N1,unknown,2018_19,unknown,nasal
+MK905331.1,H1N1,unknown,2018_19,unknown,nasal
+MN003626.1,H1N1,unknown,2018_19,original,passage details:Original
+MN004357.1,H1N1,unknown,2018_19,egg_passaged,passage details:E2 (2019-04-04)
+MN004541.1,H1N1,unknown,2018_19,egg_passaged,passage details:E2 (2019-04-04)
+MN160963.1,H1N1,unknown,2018_19,egg_passaged,passage details:E2 (2019-05-17)
+MN161076.1,H1N1,unknown,2018_19,cell_passaged,passage details:S1 (2019-04-03)
+MN422966.1,H1N1,unknown,2018_19,egg_passaged,passage details:E3 (2019-08-02)
+MN422974.1,H1N1,unknown,2018_19,egg_passaged,passage details:E1 (2019-07-25)
+MN427388.1,H1N1,unknown,2018_19,egg_passaged,passage details:E4 (2019-08-06)
+MN754571.1,H1N1,unknown,2019_20,original,passage details:Original
+MN754631.1,H1N1,unknown,2019_20,original,passage details:Original
+MN754647.1,H1N1,unknown,2019_20,original,passage details:Original
+MN754687.1,H1N1,unknown,2019_20,original,passage details:Original
+MN754695.1,H1N1,unknown,2019_20,original,passage details:Original
+MN754704.1,H1N1,unknown,2019_20,original,passage details:Original
+MN754711.1,H1N1,unknown,2019_20,original,passage details:Original
+MN977008.1,H1N1,unknown,2019_20,unknown,unknown
+MT015418.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_227_2019, deposition date: Dec-2019 | nasal swab"
+MT015442.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_236_2019, deposition date: Dec-2019 | nasal swab"
+MT015458.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_238_2019, deposition date: Dec-2019 | nasal swab"
+MT015466.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_239_2019, deposition date: Dec-2019 | nasal swab"
+MT015474.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_244_2019, deposition date: Dec-2019 | nasal swab"
+MT015482.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_131_2019, deposition date: Dec-2019 | nasal swab"
+MT035017.1,H1N1,unknown,2019_20,unknown,unknown
+MT058727.1,H1N1,unknown,2019_20,unknown,unknown
+MT167265.1,H1N1,unknown,2019_20,unknown,unknown
+MT244079.1,H1N1,unknown,2019_20,unknown,unknown
+MT244219.1,H1N1,unknown,2019_20,unknown,unknown
+MT244815.1,H1N1,unknown,2019_20,unknown,unknown
+MT303196.1,H1N1,unknown,2019_20,unknown,unknown
+MT303608.1,H1N1,unknown,2019_20,unknown,unknown
+MT466208.1,H1N1,unknown,2019_20,unknown,unknown
+MW018139.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_66_2020, deposition date: Feb-2020. | nasal swab"
+MW018140.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_230_2019, deposition date: Dec-2019. | nasal swab"
+MW018141.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_249_2019, deposition date: Jan-2020. | nasal swab"
+MW018142.1,H1N1,unknown,2019_20,clinical,"Collection of WHO National Influenza Center, N.F. Gamaleya National Research Center for Epidemiology and Microbiology of the Ministry of Health of the Russian Federation, strain ID:A_250_2019, deposition date: Jan-2020. | nasal swab"
+MZ556074.1,H1N1,unknown,2020_21,cell_passaged,passage details:S1 (2021-03-17)
+MZ556082.1,H1N1,unknown,2020_21,original,passage details:Original
+MZ556093.1,H1N1,unknown,2020_21,original,passage details:Original
+MZ556101.1,H1N1,unknown,2020_21,cell_passaged,passage details:S1 (2021-04-28)
+OM691448.1,H1N1,unknown,2021_22,clinical,nasopharyngeal swab
+OM730261.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2021-12-15)
+OM730269.1,H1N1,unknown,2021_22,original,passage details:Original
+ON369659.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2021-12-15)
+ON369667.1,H1N1,unknown,2021_22,original,passage details:Original
+ON369675.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2022-03-09)
+ON369686.1,H1N1,unknown,2021_22,egg_passaged,passage details:E2 (2022-01-21)
+ON369691.1,H1N1,unknown,2021_22,original,passage details:Original
+ON903255.1,H1N1,unknown,2021_22,original,passage details:Original
+ON903263.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2022-04-06)
+OP010206.1,H1N1,unknown,2021_22,original,passage details:Original
+OP010214.1,H1N1,unknown,2021_22,original,passage details:Original
+OP010222.1,H1N1,unknown,2021_22,original,passage details:Original
+OP010230.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2021-10-27)
+OP010238.1,H1N1,unknown,2021_22,original,passage details:Original
+OP010246.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2022-05-25)
+OP010254.1,H1N1,unknown,2021_22,original,passage details:Original
+OP010262.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2022-05-25)
+OP210767.1,H1N1,unknown,2021_22,original,passage details:Original
+OP210775.1,H1N1,unknown,2021_22,cell_passaged,passage details:S1 (2022-06-15)
+OQ023550.1,H1N1,unknown,2022_23,clinical,"nasal swab | passage_history:NA; PCR_primers=fwd_name: fwd1, fwd_seq: gttacgcgccagcaaaagcagg"
+OQ203982.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2022-11-11)
+OQ231910.1,H1N1,unknown,2022_23,original,passage details:Original
+OQ245758.1,H1N1,unknown,2022_23,original,passage details:Original
+OQ462633.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2022-12-14)
+OQ662401.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-01-19)
+OQ667684.1,H1N1,unknown,2022_23,original,passage details:Original
+OQ667764.1,H1N1,unknown,2022_23,original,passage details:Original
+OQ668196.1,H1N1,unknown,2022_23,original,passage details:Original
+OQ668220.1,H1N1,unknown,2022_23,original,passage details:Original
+OQ668772.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2022-12-16)
+OQ670839.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-01-05)
+OQ671197.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-01-11)
+OQ718989.1,H1N1,unknown,2022_23,unknown,EPI_ISL_16714268
+OQ794672.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ795708.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ795854.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ796026.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ796212.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ796397.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ796901.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OQ797272.1,H1N1,unknown,2022_23,clinical,nasopharyngeal swab
+OR006228.1,H1N1,unknown,2022_23,original,passage details:Original
+OR006862.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-03-01)
+OR006998.1,H1N1,unknown,2022_23,original,passage details:Original
+OR007414.1,H1N1,unknown,2022_23,original,passage details:Original
+OR007766.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-03-01)
+OR007774.1,H1N1,unknown,2022_23,original,passage details:Original
+OR007802.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-03-22)
+OR007919.1,H1N1,unknown,2022_23,cell_passaged,passage details:S1 (2023-03-15)
+OR517304.1,H1N1,unknown,2022_23,clinical,nasal swab
+OR560938.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR560946.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR560954.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR560962.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR560978.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR560986.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR560994.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR561002.1,H1N1,unknown,2022_23,unknown,patient isolate
+OR561018.1,H1N1,unknown,2022_23,unknown,patient isolate
+PP306428.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2023-12-06)
+PP306652.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2023-12-28)
+PP306979.1,H1N1,unknown,2023_24,original,passage details:Original
+PP308209.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2023-11-15)
+PP328033.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP335849.1,H1N1,unknown,2023_24,original,passage details:Original
+PP336025.1,H1N1,unknown,2023_24,original,passage details:Original
+PP399909.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP458770.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP508711.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP510148.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP518415.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP553416.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP632689.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2024-01-18)
+PP632961.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2024-01-24)
+PP633973.1,H1N1,unknown,2023_24,original,passage details:Original
+PP634181.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2023-12-06)
+PP634348.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2023-12-20)
+PP636116.1,H1N1,unknown,2023_24,original,passage details:Original
+PP636609.1,H1N1,unknown,2023_24,original,passage details:Original
+PP651269.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP651280.1,H1N1,unknown,2023_24,unknown,patient isolate
+PP656231.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2024-02-14)
+PP821263.1,H1N1,unknown,2023_24,original,passage details:Original
+PP900022.1,H1N1,unknown,2023_24,unknown,patient isolate
+PQ070684.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ070703.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ070924.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ070932.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ070972.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ071092.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ071100.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ076432.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2024-05-22)
+PQ118178.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ118252.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ118364.1,H1N1,unknown,2023_24,clinical,nasal swab
+PQ253862.1,H1N1,unknown,2023_24,original,passage details:Original
+PQ254167.1,H1N1,unknown,2023_24,original,passage details:Original
+PQ258490.1,H1N1,unknown,2023_24,cell_passaged,passage details:S1 (2024-03-20)
+PQ259293.1,H1N1,unknown,2023_24,original,passage details:Original
+PQ839978.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-11-14)
+PQ840312.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-11-20)
+PQ840893.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-10-30)
+PQ841059.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-10-23)
+PQ841130.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-11-20)
+PQ850232.1,H1N1,unknown,2024_25,clinical,nasal swab
+PQ850248.1,H1N1,unknown,2024_25,clinical,nasal swab
+PV098268.1,H1N1,unknown,2024_25,unknown,patient isolate
+PV193152.1,H1N1,unknown,2024_25,unknown,patient isolate
+PV195948.1,H1N1,unknown,2024_25,unknown,patient isolate
+PV249701.1,H1N1,unknown,2024_25,unknown,swab
+PV269562.1,H1N1,unknown,2024_25,unknown,clinical
+PV271147.1,H1N1,unknown,2024_25,clinical,nasal swab
+PV287028.1,H1N1,unknown,2024_25,original,passage details:Original
+PV499533.1,H1N1,unknown,2024_25,original,passage details:Original
+PV503352.1,H1N1,unknown,2024_25,original,passage details:Original
+PV503656.1,H1N1,unknown,2024_25,original,passage details:Original
+PV550506.1,H1N1,unknown,2024_25,clinical,nasal swab
+PV550549.1,H1N1,unknown,2024_25,clinical,nasal swab
+PV550556.1,H1N1,unknown,2024_25,clinical,nasal swab
+PV570736.1,H1N1,unknown,2024_25,unknown,swab
+PV585146.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2025-01-08)
+PV681486.1,H1N1,unknown,2024_25,unknown,patient isolate
+PV681498.1,H1N1,unknown,2024_25,unknown,patient isolate
+PV720079.1,H1N1,unknown,2024_25,clinical,nasal swab
+PV728675.1,H1N1,unknown,2024_25,original,passage details:Original
+PV728923.1,H1N1,unknown,2024_25,original,passage details:Original
+PV734548.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-11-06)
+PV735796.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-10-30)
+PV735804.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-11-14)
+PV737004.1,H1N1,unknown,2024_25,cell_passaged,passage details:S1 (2024-11-14)
+PV887127.1,H1N1,unknown,2024_25,original,"nasal swab | passage_history:Sequence was derived directly from the original sample material. PCR_primers=fwd_name: fwd1, fwd_seq: gttacgcgccagcaaaagcagg"
+PX046670.1,H1N1,unknown,2024_25,original,passage details:Original
+PX047889.1,H1N1,unknown,2024_25,original,passage details:Original
+PX089793.1,H1N1,unknown,2024_25,original,"nasal swab | passage_history:Sequence was derived directly from the original sample material. PCR_primers=fwd_name: Uni12_Inf-1_forward, fwd_seq: ggggggagcaaaagcagg"
+PX103291.1,H1N1,unknown,2024_25,clinical,nasal swab
+PX260358.1,H1N1,unknown,2024_25,clinical,nasal swab
+PX260367.1,H1N1,unknown,2024_25,clinical,nasal swab
+PX268556.1,H1N1,unknown,2024_25,unknown,patient isolate
+PX269196.1,H1N1,unknown,2024_25,unknown,patient isolate
+PX637957.1,H1N1,unknown,2025_26,unknown,clinical
+PX707395.1,H1N1,unknown,2025_26,original,passage details:Original
+PX707522.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-10-22)
+PX707602.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-10-29)
+PX838864.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-11-05)
+PX838952.1,H1N1,unknown,2025_26,original,passage details:Original
+PX839127.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-11-05)
+PX839318.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-11-26)
+PX855740.1,H1N1,unknown,2025_26,clinical,nasal swab
+PX937426.1,H1N1,unknown,2025_26,original,passage details:Original
+PX937537.1,H1N1,unknown,2025_26,original,passage details:Original
+PX937807.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-12-10)
+PX938109.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2025-12-03)
+PZ010907.1,H1N1,unknown,2025_26,unknown,clinical
+PZ019823.1,H1N1,unknown,2025_26,clinical,nasal swab
+PZ025692.1,H1N1,unknown,2025_26,clinical,Nasopharyngeal Swab (NP)
+PZ048588.1,H1N1,unknown,2025_26,unknown,swab
+PZ052267.1,H1N1,unknown,2025_26,clinical,nasopharyngeal swab
+PZ086868.1,H1N1,unknown,2025_26,unknown,patient isolate
+PZ147406.1,H1N1,unknown,2025_26,unknown,clinical
+PZ183391.1,H1N1,unknown,2025_26,unknown,patient isolate
+PZ247805.1,H1N1,unknown,2025_26,clinical,Nasopharyngeal Swab (NP)
+PZ321750.1,H1N1,unknown,2025_26,unknown,clinical
+PZ357256.1,H1N1,unknown,2025_26,unknown,clinical
+PZ631720.1,H1N1,unknown,2025_26,unknown,patient isolate
+PZ641305.1,H1N1,unknown,2025_26,unknown,clinical
+PZ687504.1,H1N1,unknown,2025_26,clinical,nasal swab
+PZ852694.1,H1N1,unknown,2025_26,clinical,nasal swab
+PZ907010.1,H1N1,unknown,2025_26,original,passage details:Original
+PZ931787.1,H1N1,unknown,2025_26,original,passage details:Original
+PZ932142.1,H1N1,unknown,2025_26,original,passage details:Original
+PZ932448.1,H1N1,unknown,2025_26,original,passage details:Original
+PZ932566.1,H1N1,unknown,2025_26,original,passage details:Original
+PZ960492.1,H1N1,unknown,2025_26,clinical,nasal swab
+PZ984515.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2026-04-01)
+PZ985219.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2026-05-06)
+PZ985549.1,H1N1,unknown,2025_26,original,passage details:Original
+PZ985901.1,H1N1,unknown,2025_26,cell_passaged,passage details:S1 (2026-03-25)
+QB009994.1,H1N1,unknown,2025_26,clinical,nasal swab
+QB092697.1,H1N1,unknown,2025_26,clinical,nasal swab
