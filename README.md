@@ -86,12 +86,22 @@ options such as alternate angles.
 
 ## Website
 
+Preview the Quarto site locally:
+
 ```bash
 quarto preview
 ```
 
+Publish the site to GitHub Pages from the repository root:
+
+```bash
+quarto publish gh-pages
+```
+
 The Quarto site is configured in [`_quarto.yml`](_quarto.yml); its results page
-is [`index.qmd`](index.qmd).
+is [`index.qmd`](index.qmd). GitHub Pages must be configured to deploy from the
+`gh-pages` branch (root). The rendered `_site/` directory is generated locally
+and is not committed.
 
 ## Compare wild-type and vaccine HA sequence sets
 
